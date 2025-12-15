@@ -1,0 +1,308 @@
+@import "tailwindcss";
+
+/* Design System Variables - Based on DESIGN_BLUEPRINT.md */
+@theme {
+  /* Color Palette A (Blush/Rose) - Default */
+  --color-accent-primary: #D4A5A5;
+  --color-accent-secondary: #E8D5D5;
+  
+  /* Base Neutrals */
+  --color-off-white: #FAF9F7;
+  --color-bone: #FDFCF8;
+  --color-soft-beige: #F2EFE9;
+  --color-sand: #EBE5DE;
+  --color-charcoal: #333333;
+  --color-deep-earth: #2C2A29;
+  
+  /* Typography */
+  --font-heading: 'Cormorant Garamond', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-script: 'Pinyon Script', cursive;
+  
+  /* Spacing */
+  --spacing-18: 4.5rem;
+  --spacing-88: 22rem;
+  --spacing-128: 32rem;
+  
+  /* Letter Spacing */
+  --letter-spacing-extra-wide: 0.15em;
+  
+  /* Transition Duration */
+  --transition-duration-800: 800ms;
+}
+
+/* Alternative Color Palettes (Uncomment to use) */
+/* Palette B: Olive/Forest
+:root {
+  --color-accent-primary: #8B9B7E;
+  --color-accent-secondary: #C4D1B8;
+}
+*/
+
+/* Palette C: Taupe/Gold
+:root {
+  --color-accent-primary: #B8A491;
+  --color-accent-secondary: #D4C4B0;
+}
+*/
+
+/* Palette D: Muted Terracotta
+:root {
+  --color-accent-primary: #C89F91;
+  --color-accent-secondary: #E5CEC5;
+}
+*/
+
+body {
+    background-color: var(--color-off-white);
+    color: var(--color-charcoal);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+  }
+  
+  h1 {
+    font-size: 3rem;
+    letter-spacing: -0.02em;
+  }
+  
+  @media (min-width: 768px) {
+    h1 { font-size: 3.75rem; }
+  }
+  
+  @media (min-width: 1024px) {
+    h1 { font-size: 4.5rem; }
+  }
+  
+  h2 {
+    font-size: 2.25rem;
+  }
+  
+  @media (min-width: 768px) {
+    h2 { font-size: 3rem; }
+  }
+  
+  @media (min-width: 1024px) {
+    h2 { font-size: 3.75rem; }
+  }
+  
+  h3 {
+    font-size: 1.875rem;
+  }
+  
+  @media (min-width: 768px) {
+    h3 { font-size: 2.25rem; }
+  }
+  
+  h4 {
+    font-size: 1.5rem;
+  }
+  
+  @media (min-width: 768px) {
+    h4 { font-size: 1.875rem; }
+  }
+  
+  p {
+    line-height: 1.75;
+  }
+
+/* Eyebrow Text */
+.eyebrow {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-extra-wide);
+  color: rgba(51, 51, 51, 0.6);
+  font-family: var(--font-body);
+}
+
+@media (min-width: 768px) {
+  .eyebrow {
+    font-size: 0.875rem;
+  }
+}
+
+/* Section Spacing */
+.section-padding {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-padding {
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+  }
+}
+
+/* Container */
+.container-custom {
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .container-custom {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-custom {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
+
+/* Smooth Scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Animation utilities */
+  /* Animation utilities */
+.fade-up {
+  animation: fadeUp 0.8s ease-out forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth reveal animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Parallax */
+.parallax {
+  will-change: transform;
+}
+
+/* Smooth transitions for all interactive elements */
+a, button {
+  transition: all 0.3s ease-out;
+}
+
+/* Image hover effects */
+img {
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Service card enhancements */
+.service-card {
+  position: relative;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(51, 51, 51, 0.1);
+  border-radius: 2px;
+  pointer-events: none;
+  transition: border-color 0.5s ease;
+}
+
+.service-card:hover::before {
+  border-color: var(--color-accent-primary);
+  opacity: 0.3;
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus visible for keyboard navigation */
+*:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+}
+
+/* Skip to main content link */
+.skip-to-main {
+  position: absolute;
+  left: -9999px;
+  z-index: 999;
+  padding: 1rem 1.5rem;
+  background-color: var(--color-accent-primary);
+  color: white;
+  text-decoration: none;
+}
+
+.skip-to-main:focus {
+  left: 50%;
+  top: 1rem;
+  transform: translateX(-50%);
+}
+
