@@ -1,48 +1,19 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import PropertyCard from '@/components/PropertyCard';
-import { Property, PropertyOperation, PropertyType } from '@/types/property';
+import { PropertyOperation, PropertyType } from '@/types/property';
+import { getAllProperties } from '@/lib/properties';
 
 export default function PropiedadesPage() {
-  const [allProperties, setAllProperties] = useState<Property[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [hasError, setHasError] = useState(false);
+  // Carga síncrona directa (sin fetch HTTP)
+  const allProperties = getAllProperties();
 
   const [operation, setOperation] = useState<PropertyOperation | 'all'>('all');
   const [propertyType, setPropertyType] = useState<PropertyType | 'all'>('all');
   const [comuna, setComuna] = useState<string>('all');
   const [priceRange, setPriceRange] = useState({ min: 0, max: 1000000000 });
   const [bedrooms, setBedrooms] = useState<number>(0);
-
-  useEffect(() => {
-    let isMounted = true;
-
-    async function load() {
-      try {
-        setHasError(false);
-        setIsLoading(true);
-
-        const res = await fetch('/api/properties', { cache: 'no-store' });
-        if (!res.ok) throw new Error('Failed to fetch properties');
-        const data = (await res.json()) as Property[];
-
-        if (!isMounted) return;
-        setAllProperties(data);
-      } catch {
-        if (!isMounted) return;
-        setHasError(true);
-      } finally {
-        if (!isMounted) return;
-        setIsLoading(false);
-      }
-    }
-
-    void load();
-    return () => {
-      isMounted = false;
-    };
-  }, []);
 
   // Filtrar propiedades
   const filteredProperties = allProperties.filter((property) => {
@@ -187,17 +158,7 @@ export default function PropiedadesPage() {
 
             {/* Resultados */}
             <div className="results-section">
-              {isLoading ? (
-                <div className="empty-state">
-                  <h3>Cargando propiedades…</h3>
-                  <p>Por favor, espera un momento.</p>
-                </div>
-              ) : hasError ? (
-                <div className="empty-state">
-                  <h3>No fue posible cargar las propiedades</h3>
-                  <p>Por favor, recarga la página o intenta nuevamente más tarde.</p>
-                </div>
-              ) : filteredProperties.length === 0 ? (
+              {filteredProperties.length === 0 ? (
                 <div className="empty-state">
                   <svg
                     className="empty-icon"
