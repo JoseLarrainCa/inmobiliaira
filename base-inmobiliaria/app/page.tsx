@@ -1,9 +1,11 @@
 'use client';
 
-import Image from 'next/image';
+import { useState, useEffect, useRef } from 'react';
 import Button from '@/components/Button';
 import PropertyCard from '@/components/PropertyCard';
 import { getAllProperties } from '@/lib/properties';
+import CalendlyEmbed from '@/components/scheduling/CalendlyEmbed';
+import AboutUsSection from '@/components/AboutUsSection';
 
 export default function Home() {
   // Obtener propiedades destacadas (primeras 6)
@@ -12,44 +14,146 @@ export default function Home() {
     .filter((p) => p.badge === 'destacado' || p.badge === 'nuevo')
     .slice(0, 6);
 
-  const comunidades = [
+  // Referencias y estado para la animación de métricas
+  const metricsSectionRef = useRef<HTMLElement>(null);
+  const [hasAnimated, setHasAnimated] = useState(false);
+  const [animatedValues, setAnimatedValues] = useState({
+    sales: 0,
+    properties: 0,
+    years: 0,
+    clients: 0,
+  });
+
+  // Estado para el carrusel de testimonios
+  const [currentTestimonial, setCurrentTestimonial] = useState(0);
+  const testimonials = [
     {
-      name: 'Las Condes',
-      image: 'https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=800&q=80',
-      count: 45,
-      slug: 'las-condes',
+      text: "Encontramos nuestra casa soñada en solo 3 semanas. El equipo nos acompañó en cada paso con profesionalismo y calidez.",
+      author: "María González",
+      role: "Compradora",
+      location: "Las Condes",
+      rating: 5
     },
     {
-      name: 'Providencia',
-      image: 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&q=80',
-      count: 32,
-      slug: 'providencia',
+      text: "Vendimos nuestra propiedad en tiempo récord y al mejor precio. El servicio fue excepcional desde el primer día.",
+      author: "Carlos Rodríguez",
+      role: "Vendedor",
+      location: "Vitacura",
+      rating: 5
     },
     {
-      name: 'Vitacura',
-      image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80',
-      count: 28,
-      slug: 'vitacura',
+      text: "La asesoría fue fundamental para tomar la mejor decisión. Nos ayudaron a encontrar exactamente lo que buscábamos.",
+      author: "Ana Martínez",
+      role: "Compradora",
+      location: "Providencia",
+      rating: 5
     },
     {
-      name: 'La Reina',
-      image: 'https://images.unsplash.com/photo-1464146072230-91cabc968266?w=800&q=80',
-      count: 18,
-      slug: 'la-reina',
-    },
-    {
-      name: 'Ñuñoa',
-      image: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=800&q=80',
-      count: 24,
-      slug: 'nunoa',
-    },
-    {
-      name: 'Lo Barnechea',
-      image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80',
-      count: 15,
-      slug: 'lo-barnechea',
-    },
+      text: "Profesionales de primer nivel. Todo el proceso fue transparente y eficiente. Recomendamos 100% sus servicios.",
+      author: "Roberto Silva",
+      role: "Vendedor",
+      location: "La Reina",
+      rating: 5
+    }
   ];
+
+  // Valores finales de las métricas
+  const finalValues = {
+    sales: 24, // 24B
+    properties: 389,
+    years: 15,
+    clients: 200, // 200k
+  };
+
+  // Hook para detectar cuando la sección está en el viewport y animar números
+  useEffect(() => {
+    // Función para animar los números
+    const animateNumbers = () => {
+      const duration = 2000; // 2 segundos
+      const steps = 60;
+      const stepDuration = duration / steps;
+
+      let currentStep = 0;
+
+      const interval = setInterval(() => {
+        currentStep++;
+        const progress = currentStep / steps;
+
+        // Función de easing (ease-out)
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+
+        setAnimatedValues({
+          sales: Math.floor(finalValues.sales * easeOut),
+          properties: Math.floor(finalValues.properties * easeOut),
+          years: Math.floor(finalValues.years * easeOut),
+          clients: Math.floor(finalValues.clients * easeOut),
+        });
+
+        if (currentStep >= steps) {
+          clearInterval(interval);
+          // Asegurar que lleguen a los valores finales
+          setAnimatedValues({
+            sales: finalValues.sales,
+            properties: finalValues.properties,
+            years: finalValues.years,
+            clients: finalValues.clients,
+          });
+        }
+      }, stepDuration);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !hasAnimated) {
+            setHasAnimated(true);
+            animateNumbers();
+          }
+        });
+      },
+      {
+        threshold: 0.3, // Se activa cuando el 30% de la sección es visible
+      }
+    );
+
+    const currentRef = metricsSectionRef.current;
+    if (currentRef) {
+      observer.observe(currentRef);
+    }
+
+    return () => {
+      if (currentRef) {
+        observer.unobserve(currentRef);
+      }
+    };
+  }, [hasAnimated]);
+
+  // Efecto para rotación automática del carrusel de testimonios
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
+    }, 5000); // Cambia cada 5 segundos
+
+    return () => clearInterval(interval);
+  }, [testimonials.length]);
+
+  // Componente StarRating para mostrar estrellas
+  const StarRating = ({ rating }: { rating: number }) => {
+    return (
+      <div className="star-rating">
+        {[...Array(5)].map((_, i) => (
+          <svg
+            key={i}
+            className={`star-icon ${i < rating ? 'filled' : ''}`}
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/>
+          </svg>
+        ))}
+      </div>
+    );
+  };
 
   return (
     <div className="home-page">
@@ -83,7 +187,7 @@ export default function Home() {
               <Button href="/propiedades" size="large">
                 Ver Propiedades
               </Button>
-              <Button href="/contacto" variant="secondary" size="large" className="hero-btn-secondary">
+              <Button href="/contacto" size="large">
                 Hablar con un Asesor
               </Button>
             </div>
@@ -92,7 +196,7 @@ export default function Home() {
       </section>
 
       {/* Propiedades Destacadas */}
-      <section className="section">
+      <section id="propiedades" className="section">
         <div className="container">
           <div className="section-header">
             <h2>Propiedades Destacadas</h2>
@@ -113,123 +217,121 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Comunidades */}
-      <section className="section section-alt">
+      {/* Quiénes Somos */}
+      <AboutUsSection />
+
+      {/* Carrusel de Testimonios */}
+      <section id="testimonios" className="section testimonials-section">
         <div className="container">
           <div className="section-header">
-            <h2>Explora por Comunidad</h2>
+            <h2>Lo que Dicen Nuestros Clientes</h2>
             <p className="text-secondary">
-              Encuentra propiedades en las mejores zonas de Santiago
+              Más de 200 familias confían en nosotros
             </p>
           </div>
-          <div className="communities-grid">
-            {comunidades.map((comunidad) => (
-              <a
-                key={comunidad.slug}
-                href={`/comunidades/${comunidad.slug}`}
-                className="community-card"
-              >
-                <div className="community-image">
-                  <Image
-                    src={comunidad.image}
-                    alt={comunidad.name}
-                    width={600}
-                    height={400}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="community-overlay">
-                    <h3 className="community-name">{comunidad.name}</h3>
-                    <p className="community-count">{comunidad.count} propiedades</p>
+          <div className="testimonials-carousel">
+            <div 
+              className="testimonials-track"
+              style={{ transform: `translateX(-${currentTestimonial * 100}%)` }}
+            >
+              {testimonials.map((testimonial, index) => (
+                <div key={index} className="testimonial-card">
+                  <div className="testimonial-content">
+                    <svg className="testimonial-quote" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.996 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.984zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                    </svg>
+                    <StarRating rating={testimonial.rating} />
+                    <p className="testimonial-text">"{testimonial.text}"</p>
+                    <div className="testimonial-author">
+                      <strong>{testimonial.author}</strong>
+                      <span>{testimonial.role} • {testimonial.location}</span>
+                    </div>
                   </div>
                 </div>
-              </a>
-            ))}
+              ))}
+            </div>
+            <div className="testimonials-dots">
+              {testimonials.map((_, index) => (
+                <button
+                  key={index}
+                  className={`testimonial-dot ${index === currentTestimonial ? 'active' : ''}`}
+                  onClick={() => setCurrentTestimonial(index)}
+                  aria-label={`Ir al testimonio ${index + 1}`}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Compradores y Vendedores */}
-      <section className="section">
-        <div className="container">
-          <div className="dual-section">
-            {/* Compradores */}
-            <div className="dual-card">
-              <div className="dual-icon">
-                <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
+      {/* Sección de Servicios con Parallax */}
+      <section id="servicios" className="services-parallax-section">
+        <div className="services-parallax-content">
+          <div className="services-grid">
+            <div className="service-card">
+              <div className="service-overlay"></div>
+              <div className="service-content">
+                <h3>BESPOKE MARKETING</h3>
+                <p>Estrategias personalizadas para maximizar la visibilidad de tu propiedad</p>
               </div>
-              <h3>¿Buscas Comprar?</h3>
-              <ul className="dual-benefits">
-                <li>Asesoría personalizada sin costo</li>
-                <li>Acceso a propiedades exclusivas</li>
-                <li>Financiamiento facilitado</li>
-                <li>Acompañamiento en todo el proceso</li>
-              </ul>
-              <Button href="/comprar" variant="secondary">
-                Comenzar Búsqueda
-              </Button>
             </div>
-
-            {/* Vendedores */}
-            <div className="dual-card">
-              <div className="dual-icon">
-                <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                </svg>
+            <div className="service-card">
+              <div className="service-overlay"></div>
+              <div className="service-content">
+                <h3>PROPERTY VALUATION</h3>
+                <p>Tasación precisa y profesional para determinar el valor real de tu propiedad</p>
               </div>
-              <h3>¿Quieres Vender?</h3>
-              <ul className="dual-benefits">
-                <li>Tasación gratuita de tu propiedad</li>
-                <li>Marketing profesional</li>
-                <li>Red de compradores calificados</li>
-                <li>Venta rápida y segura</li>
-              </ul>
-              <Button href="/vender" variant="secondary">
-                Tasar mi Propiedad
-              </Button>
+            </div>
+            <div className="service-card">
+              <div className="service-overlay"></div>
+              <div className="service-content">
+                <h3>MARKET LEADERS</h3>
+                <p>Liderazgo comprobado con resultados excepcionales en el mercado inmobiliario</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Métricas */}
-      <section className="metrics-section">
+      <section ref={metricsSectionRef} className="metrics-section">
         <div className="container">
           <h2 className="text-center" style={{ marginBottom: 'var(--space-12)', color: 'white' }}>
             Resultados que Hablan por Sí Solos
           </h2>
           <div className="metrics-grid">
             <div className="metric-item">
-              <div className="metric-value">$24B</div>
+              <div className="metric-value">
+                ${animatedValues.sales}B
+              </div>
               <div className="metric-label">En ventas totales</div>
             </div>
             <div className="metric-item">
-              <div className="metric-value">389+</div>
+              <div className="metric-value">
+                {animatedValues.properties}+
+              </div>
               <div className="metric-label">Propiedades vendidas</div>
             </div>
             <div className="metric-item">
-              <div className="metric-value">15+</div>
+              <div className="metric-value">
+                {animatedValues.years}+
+              </div>
               <div className="metric-label">Años en el mercado</div>
             </div>
             <div className="metric-item">
-              <div className="metric-value">200k+</div>
+              <div className="metric-value">
+                {animatedValues.clients}k+
+              </div>
               <div className="metric-label">Clientes satisfechos</div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CTA Final */}
-      <section className="cta-section">
+      {/* CTA Final - Calendly */}
+      <section id="contacto" className="cta-section">
         <div className="container">
-          <div className="cta-content">
-            <h2>¿Listo para Encontrar tu Próximo Hogar?</h2>
-            <p>Nuestro equipo está aquí para ayudarte en cada paso del camino.</p>
-            <Button href="/contacto" size="large">
-              Contactar Ahora
-            </Button>
-          </div>
+          <CalendlyEmbed />
         </div>
       </section>
 
@@ -293,24 +395,6 @@ export default function Home() {
           flex-wrap: wrap;
         }
 
-        .hero-btn-secondary {
-          background: transparent !important;
-          color: white !important;
-          border: 2px solid white !important;
-          text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-        }
-
-        .hero-btn-secondary:hover {
-          background: rgba(255, 255, 255, 0.1) !important;
-          color: white !important;
-          border-color: white !important;
-          backdrop-filter: blur(10px);
-        }
-
-        .section-alt {
-          background: var(--color-bg-secondary);
-        }
-
         .section-header {
           text-align: center;
           margin-bottom: var(--space-12);
@@ -333,105 +417,248 @@ export default function Home() {
           margin-top: var(--space-8);
         }
 
-        .communities-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-          gap: var(--space-6);
+        /* Carrusel de Testimonios */
+        .testimonials-section {
+          background: var(--color-bg-secondary);
         }
 
-        .community-card {
-          display: block;
+        .testimonials-carousel {
           position: relative;
-          border-radius: var(--radius-lg);
+          max-width: 900px;
+          margin: 0 auto;
           overflow: hidden;
-          aspect-ratio: 4/3;
-          transition: transform var(--transition-slow);
         }
 
-        .community-card:hover {
-          transform: translateY(-4px);
-        }
-
-        .community-image {
-          position: relative;
-          width: 100%;
-          height: 100%;
-        }
-
-        .community-overlay {
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.7));
+        .testimonials-track {
           display: flex;
-          flex-direction: column;
-          justify-content: flex-end;
+          transition: transform 0.6s ease-in-out;
+          will-change: transform;
+        }
+
+        .testimonial-card {
+          min-width: 100%;
+          flex-shrink: 0;
           padding: var(--space-6);
-          color: white;
         }
 
-        .community-name {
-          font-size: 1.75rem;
-          font-weight: 600;
-          margin-bottom: var(--space-2);
-        }
-
-        .community-count {
-          font-size: 0.875rem;
-          opacity: 0.9;
-        }
-
-        .dual-section {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-          gap: var(--space-8);
-        }
-
-        .dual-card {
+        .testimonial-content {
           background: white;
           padding: var(--space-8);
           border-radius: var(--radius-lg);
-          border: 2px solid var(--color-border);
+          box-shadow: var(--shadow-md);
           text-align: center;
-          transition: all var(--transition-slow);
-        }
-
-        .dual-card:hover {
-          border-color: var(--color-primary);
-          box-shadow: var(--shadow-xl);
-        }
-
-        .dual-icon {
-          display: flex;
-          justify-content: center;
-          margin-bottom: var(--space-4);
-          color: var(--color-primary);
-        }
-
-        .dual-card h3 {
-          font-size: 1.875rem;
-          margin-bottom: var(--space-6);
-        }
-
-        .dual-benefits {
-          list-style: none;
-          text-align: left;
-          margin-bottom: var(--space-6);
-          display: flex;
-          flex-direction: column;
-          gap: var(--space-3);
-        }
-
-        .dual-benefits li {
-          padding-left: var(--space-6);
           position: relative;
         }
 
-        .dual-benefits li::before {
-          content: '✓';
-          position: absolute;
-          left: 0;
+        .testimonial-quote {
+          width: 48px;
+          height: 48px;
           color: var(--color-primary);
-          font-weight: bold;
+          opacity: 0.2;
+          margin-bottom: var(--space-4);
+        }
+
+        .star-rating {
+          display: flex;
+          justify-content: center;
+          gap: 6px;
+          margin-bottom: var(--space-4);
+        }
+
+        .star-icon {
+          width: 18px;
+          height: 18px;
+          fill: #d1d5db;
+          transition: fill var(--transition-base);
+        }
+
+        .star-icon.filled {
+          fill: #fbbf24;
+        }
+
+        .testimonial-text {
+          font-size: 1.25rem;
+          line-height: 1.8;
+          color: var(--color-text-primary);
+          margin-bottom: var(--space-6);
+          font-style: italic;
+        }
+
+        .testimonial-author {
+          display: flex;
+          flex-direction: column;
+          gap: var(--space-1);
+        }
+
+        .testimonial-author strong {
+          font-size: 1.125rem;
+          color: var(--color-primary);
+          font-weight: 600;
+        }
+
+        .testimonial-author span {
+          font-size: 0.875rem;
+          color: var(--color-text-secondary);
+        }
+
+        .testimonials-dots {
+          display: flex;
+          justify-content: center;
+          gap: var(--space-2);
+          margin-top: var(--space-6);
+        }
+
+        .testimonial-dot {
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          border: none;
+          background: var(--color-border);
+          cursor: pointer;
+          transition: all var(--transition-base);
+          padding: 0;
+        }
+
+        .testimonial-dot:hover {
+          background: var(--color-primary-light);
+        }
+
+        .testimonial-dot.active {
+          background: var(--color-primary);
+          width: 32px;
+          border-radius: 6px;
+        }
+
+        /* Sección de Servicios con Parallax */
+        .services-parallax-section {
+          position: relative;
+          min-height: 100vh;
+          height: 100vh;
+          display: flex;
+          align-items: stretch;
+          justify-content: center;
+          overflow: hidden;
+          background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&q=80');
+          background-size: cover;
+          background-position: center;
+          background-attachment: fixed;
+          background-repeat: no-repeat;
+        }
+
+        .services-parallax-section::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: rgba(0, 0, 0, 0.4);
+          z-index: 1;
+        }
+
+        .services-parallax-content {
+          position: relative;
+          z-index: 2;
+          width: 100%;
+          height: 100%;
+          padding: 0;
+        }
+
+        .services-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 0;
+          width: 100%;
+          height: 100vh;
+          margin: 0;
+        }
+
+        .service-card {
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: var(--space-8);
+          cursor: pointer;
+          transition: all var(--transition-slow);
+          overflow: hidden;
+          height: 100%;
+        }
+
+        .service-card::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: rgba(0, 0, 0, 0.4);
+          transition: background var(--transition-slow);
+          z-index: 1;
+        }
+
+        .service-card:hover::before {
+          background: rgba(0, 0, 0, 0.2);
+        }
+
+        .service-overlay {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          backdrop-filter: blur(0px);
+          transition: backdrop-filter var(--transition-slow);
+          z-index: 2;
+        }
+
+        .service-card:hover .service-overlay {
+          backdrop-filter: blur(8px);
+        }
+
+        .service-content {
+          position: relative;
+          z-index: 3;
+          text-align: center;
+          color: white;
+          transition: transform var(--transition-slow);
+        }
+
+        .service-card:hover .service-content {
+          transform: translateY(-10px);
+        }
+
+        .service-content h3 {
+          font-size: 3rem;
+          font-weight: 700;
+          margin-bottom: var(--space-4);
+          text-transform: uppercase;
+          letter-spacing: 2px;
+          text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+          transition: font-size var(--transition-slow);
+          color: white;
+        }
+
+        .service-card:hover .service-content h3 {
+          font-size: 3.25rem;
+        }
+
+        .service-content p {
+          font-size: 1.125rem;
+          line-height: 1.6;
+          opacity: 0.95;
+          text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+          max-width: 400px;
+          margin: 0 auto;
+        }
+
+        /* Separadores verticales entre secciones */
+        .service-card:not(:last-child)::after {
+          content: '';
+          position: absolute;
+          right: 0;
+          top: 20%;
+          bottom: 20%;
+          width: 1px;
+          background: rgba(255, 255, 255, 0.3);
+          z-index: 2;
         }
 
         .metrics-section {
@@ -467,20 +694,27 @@ export default function Home() {
           padding: var(--space-16) 0;
         }
 
-        .cta-content {
-          text-align: center;
-          max-width: 600px;
-          margin: 0 auto;
-        }
+        @media (max-width: 1024px) {
+          .services-grid {
+            grid-template-columns: 1fr;
+            min-height: auto;
+          }
 
-        .cta-content h2 {
-          margin-bottom: var(--space-4);
-        }
+          .service-card {
+            min-height: 50vh;
+          }
 
-        .cta-content p {
-          font-size: 1.25rem;
-          color: var(--color-text-secondary);
-          margin-bottom: var(--space-6);
+          .service-card:not(:last-child)::after {
+            display: none;
+          }
+
+          .service-content h3 {
+            font-size: 2.5rem;
+          }
+
+          .service-card:hover .service-content h3 {
+            font-size: 2.75rem;
+          }
         }
 
         @media (max-width: 768px) {
@@ -489,7 +723,6 @@ export default function Home() {
           }
 
           .hero-video {
-            /* En móviles, aseguramos que el video cubra toda la pantalla */
             min-width: 100%;
             min-height: 100%;
           }
@@ -511,12 +744,17 @@ export default function Home() {
             grid-template-columns: 1fr;
           }
 
-          .communities-grid {
-            grid-template-columns: 1fr;
+          .testimonial-text {
+            font-size: 1.125rem;
           }
 
-          .dual-section {
-            grid-template-columns: 1fr;
+          .testimonial-content {
+            padding: var(--space-6);
+          }
+
+          .star-icon {
+            width: 16px;
+            height: 16px;
           }
 
           .metrics-grid {
@@ -525,6 +763,22 @@ export default function Home() {
 
           .metric-value {
             font-size: 2.5rem;
+          }
+
+          .services-parallax-section {
+            background-attachment: scroll;
+          }
+
+          .service-content h3 {
+            font-size: 2rem;
+          }
+
+          .service-card:hover .service-content h3 {
+            font-size: 2.25rem;
+          }
+
+          .service-content p {
+            font-size: 1rem;
           }
         }
       `}</style>
