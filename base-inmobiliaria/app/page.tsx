@@ -140,13 +140,33 @@ export default function Home() {
   // Componente StarRating para mostrar estrellas
   const StarRating = ({ rating }: { rating: number }) => {
     return (
-      <div className="star-rating">
+      <div 
+        className="star-rating"
+        style={{
+          display: 'inline-flex',
+          flexDirection: 'row',
+          flexWrap: 'nowrap',
+          justifyContent: 'center',
+          alignItems: 'center',
+          gap: '4px',
+        }}
+      >
         {[...Array(5)].map((_, i) => (
           <svg
             key={i}
             className={`star-icon ${i < rating ? 'filled' : ''}`}
+            width="18"
+            height="18"
             viewBox="0 0 24 24"
             xmlns="http://www.w3.org/2000/svg"
+            fill="currentColor"
+            aria-hidden="true"
+            style={{
+              display: 'inline-block',
+              width: '18px',
+              height: '18px',
+              flexShrink: 0,
+            }}
           >
             <path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/>
           </svg>
@@ -424,64 +444,102 @@ export default function Home() {
 
         .testimonials-carousel {
           position: relative;
-          max-width: 900px;
+          max-width: 1000px;
           margin: 0 auto;
-          overflow: hidden;
+          overflow: visible;
+          padding: var(--space-8) var(--space-4);
         }
 
         .testimonials-track {
           display: flex;
           transition: transform 0.6s ease-in-out;
           will-change: transform;
+          align-items: flex-start;
         }
 
         .testimonial-card {
           min-width: 100%;
+          width: 100%;
           flex-shrink: 0;
-          padding: var(--space-6);
+          padding: 0 var(--space-4);
+          height: auto;
+          min-height: 400px;
+          display: flex;
+          align-items: flex-start;
+          box-sizing: border-box;
         }
 
         .testimonial-content {
           background: white;
-          padding: var(--space-8);
+          padding: var(--space-8) var(--space-6);
           border-radius: var(--radius-lg);
           box-shadow: var(--shadow-md);
           text-align: center;
           position: relative;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: flex-start;
+          width: 100%;
+          height: 100%;
+          min-height: 350px;
+          flex-grow: 1;
         }
 
         .testimonial-quote {
           width: 48px;
           height: 48px;
           color: var(--color-primary);
-          opacity: 0.2;
+          opacity: 0.15;
           margin-bottom: var(--space-4);
+          flex-shrink: 0;
         }
 
         .star-rating {
-          display: flex;
+          display: inline-flex !important;
+          flex-direction: row !important;
+          flex-wrap: nowrap !important;
           justify-content: center;
-          gap: 6px;
-          margin-bottom: var(--space-4);
+          align-items: center;
+          gap: 4px;
+          margin: 0 auto var(--space-4) auto;
+          width: auto;
         }
 
         .star-icon {
-          width: 18px;
-          height: 18px;
-          fill: #d1d5db;
-          transition: fill var(--transition-base);
+          display: inline-block !important;
+          width: 18px !important;
+          height: 18px !important;
+          min-width: 18px;
+          min-height: 18px;
+          max-width: 18px;
+          max-height: 18px;
+          color: rgba(212, 184, 150, 0.3);
+          transition: color var(--transition-base);
+          flex-shrink: 0;
         }
 
         .star-icon.filled {
-          fill: #fbbf24;
+          color: var(--color-secondary);
         }
 
         .testimonial-text {
-          font-size: 1.25rem;
+          font-size: 1.125rem;
           line-height: 1.8;
           color: var(--color-text-primary);
           margin-bottom: var(--space-6);
           font-style: italic;
+          width: 100%;
+          max-width: 100%;
+          height: auto;
+          min-height: 80px;
+          max-height: none;
+          overflow: visible;
+          word-wrap: break-word;
+          overflow-wrap: break-word;
+          white-space: normal;
+          hyphens: auto;
+          flex-grow: 1;
         }
 
         .testimonial-author {
@@ -745,16 +803,52 @@ export default function Home() {
           }
 
           .testimonial-text {
-            font-size: 1.125rem;
+            font-size: 1rem;
+            line-height: 1.7;
+            width: 100%;
+            height: auto;
+            min-height: 60px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            white-space: normal;
+            flex-grow: 1;
           }
 
           .testimonial-content {
-            padding: var(--space-6);
+            padding: var(--space-6) var(--space-4);
+            width: 100%;
+            height: 100%;
+            min-height: 300px;
+          }
+          
+          .testimonial-card {
+            height: auto;
+            min-height: 320px;
+            padding: 0 var(--space-2);
+          }
+          
+          .testimonials-carousel {
+            padding: var(--space-6) var(--space-2);
+            overflow: visible;
+            max-width: 100%;
           }
 
           .star-icon {
-            width: 16px;
-            height: 16px;
+            width: 16px !important;
+            height: 16px !important;
+            min-width: 16px;
+            min-height: 16px;
+            max-width: 16px;
+            max-height: 16px;
+          }
+          
+          .star-rating {
+            gap: 4px;
+          }
+
+          .testimonial-quote {
+            width: 36px;
+            height: 32px;
           }
 
           .metrics-grid {
