@@ -11,7 +11,7 @@ export default function Home() {
   // Obtener propiedades destacadas (primeras 6)
   const allProperties = getAllProperties();
   const featuredProperties = allProperties
-    .filter((p) => p.badge === 'destacado' || p.badge === 'nuevo')
+    .filter((p) => p.badge === 'destacado' || p.badge === 'nuevo' || p.badge === 'exclusivo')
     .slice(0, 6);
 
   // Referencias y estado para la animación de métricas
@@ -198,10 +198,10 @@ export default function Home() {
         <div className="hero-content">
           <div className="container">
             <h1 className="hero-title">
-              Encuentra tu Próxima Propiedad en Santiago
+              Encuentra tu próximo hogar en el sur de Chile
             </h1>
             <p className="hero-subtitle">
-              Más de 15 años conectando familias con propiedades excepcionales
+              En Produncan somos especialistas en la venta de terrenos en el sur de Chile. Proveemos estancias, campos, parcelas y hoteles.
             </p>
             <div className="hero-actions">
               <Button href="/propiedades" size="large">
@@ -291,22 +291,29 @@ export default function Home() {
             <div className="service-card">
               <div className="service-overlay"></div>
               <div className="service-content">
-                <h3>BESPOKE MARKETING</h3>
-                <p>Estrategias personalizadas para maximizar la visibilidad de tu propiedad</p>
+                <h3>Vende tu Propiedad</h3>
+                <p>Gestionamos la venta de tu inmueble acompañándote en todo el proceso.</p>
               </div>
             </div>
             <div className="service-card">
               <div className="service-overlay"></div>
               <div className="service-content">
-                <h3>PROPERTY VALUATION</h3>
-                <p>Tasación precisa y profesional para determinar el valor real de tu propiedad</p>
+                <h3>Diseño y Ejecución de Proyectos</h3>
+                <p>Te asesoramos en cómo desarrollar tu proyecto facilitando toda nuestra experiencia.</p>
               </div>
             </div>
             <div className="service-card">
               <div className="service-overlay"></div>
               <div className="service-content">
-                <h3>MARKET LEADERS</h3>
-                <p>Liderazgo comprobado con resultados excepcionales en el mercado inmobiliario</p>
+                <h3>Construcción de Casas y Bodegas</h3>
+                <p>Variedad de viviendas que se ajustan a tus necesidades específicas.</p>
+              </div>
+            </div>
+            <div className="service-card">
+              <div className="service-overlay"></div>
+              <div className="service-content">
+                <h3>Servicios Legales</h3>
+                <p>Asesoría legal en la compra, venta y arrendamiento de propiedades.</p>
               </div>
             </div>
           </div>
@@ -621,7 +628,7 @@ export default function Home() {
 
         .services-grid {
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
+          grid-template-columns: repeat(4, 1fr);
           gap: 0;
           width: 100%;
           height: 100vh;
@@ -684,7 +691,7 @@ export default function Home() {
         }
 
         .service-content h3 {
-          font-size: 3rem;
+          font-size: 2.5rem;
           font-weight: 700;
           margin-bottom: var(--space-4);
           text-transform: uppercase;
@@ -695,7 +702,7 @@ export default function Home() {
         }
 
         .service-card:hover .service-content h3 {
-          font-size: 3.25rem;
+          font-size: 2.75rem;
         }
 
         .service-content p {
@@ -754,7 +761,7 @@ export default function Home() {
 
         @media (max-width: 1024px) {
           .services-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: repeat(2, 1fr);
             min-height: auto;
           }
 
@@ -762,16 +769,20 @@ export default function Home() {
             min-height: 50vh;
           }
 
-          .service-card:not(:last-child)::after {
+          .service-card:nth-child(2n)::after {
             display: none;
           }
 
+          .service-card:nth-child(2)::after {
+            display: block;
+          }
+
           .service-content h3 {
-            font-size: 2.5rem;
+            font-size: 2rem;
           }
 
           .service-card:hover .service-content h3 {
-            font-size: 2.75rem;
+            font-size: 2.25rem;
           }
         }
 
@@ -861,6 +872,18 @@ export default function Home() {
 
           .services-parallax-section {
             background-attachment: scroll;
+          }
+
+          .services-grid {
+            grid-template-columns: 1fr;
+          }
+
+          .service-card {
+            min-height: 50vh;
+          }
+
+          .service-card:not(:last-child)::after {
+            display: none;
           }
 
           .service-content h3 {

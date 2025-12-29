@@ -1,0 +1,552 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Colores Primarios */
+  --color-primary: #1a3c34;
+  --color-primary-light: #2d5a4d;
+  --color-primary-dark: #0f2620;
+  
+  /* Colores Secundarios */
+  --color-secondary: #d4b896;
+  --color-secondary-light: #e5d4b8;
+  --color-secondary-dark: #b89968;
+  
+  /* Backgrounds */
+  --color-bg-primary: #fafaf9;
+  --color-bg-secondary: #f5f5f4;
+  --color-bg-dark: #1c1917;
+  
+  /* Texto */
+  --color-text-primary: #292524;
+  --color-text-secondary: #78716c;
+  --color-text-tertiary: #a8a29e;
+  --color-text-inverse: #fafaf9;
+  
+  /* Acento (CTA) */
+  --color-accent: #1a3c34;
+  --color-accent-hover: #0f2620;
+  
+  /* Estados */
+  --color-success: #16a34a;
+  --color-error: #dc2626;
+  --color-warning: #ea580c;
+  
+  /* Borders */
+  --color-border: #e7e5e4;
+  --color-border-hover: #d6d3d1;
+  
+  /* Spacing Scale (8px base) */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-6: 3rem;
+  --space-8: 4rem;
+  --space-12: 6rem;
+  --space-16: 8rem;
+  --space-24: 12rem;
+  
+  /* Container */
+  --container-max-width: 1440px;
+  --container-padding: var(--space-6);
+  
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+  
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.2s ease;
+  --transition-slow: 0.3s ease;
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  /* Typography */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-text-primary);
+  }
+
+  h1 {
+    font-size: 3.75rem;
+    font-weight: 700;
+  }
+
+  h2 {
+    font-size: 3rem;
+  }
+
+  h3 {
+    font-size: 2.25rem;
+  }
+
+  h4 {
+    font-size: 1.875rem;
+  }
+
+  p {
+    line-height: 1.75;
+    margin-bottom: 1rem;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--transition-base);
+  }
+
+  /* Hover solo aplica fuera de la navbar */
+  a:hover:not(.navbar-logo):not(.nav-link):not(.navbar-cta):not(.mobile-nav-link):not(.nav-link-desktop) {
+    color: var(--color-primary);
+  }
+}
+
+@layer components {
+  /* Container */
+  .container {
+    width: 100%;
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    border: none;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    color: var(--color-text-inverse);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+  }
+
+  .btn-secondary:hover {
+    background: var(--color-primary);
+    color: white !important;
+    transform: translateY(-2px);
+  }
+
+  .btn-large {
+    padding: var(--space-4) var(--space-8);
+    font-size: 1.125rem;
+  }
+
+  .btn-small {
+    padding: var(--space-2) var(--space-4);
+    font-size: 0.875rem;
+  }
+}
+
+@layer utilities {
+  /* Animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideIn {
+    from {
+      width: 0;
+    }
+    to {
+      width: 100%;
+    }
+  }
+
+  .fade-in {
+    animation: fadeIn 0.6s ease forwards;
+  }
+
+  .fade-in-up {
+    animation: fadeInUp 0.8s ease forwards;
+  }
+
+  /* Utility Classes */
+  .text-center {
+    text-align: center;
+  }
+
+  .text-secondary {
+    color: var(--color-text-secondary);
+  }
+
+  .section {
+    padding: var(--space-16) 0;
+  }
+
+  .section-sm {
+    padding: var(--space-12) 0;
+  }
+
+  .section-alt {
+    background: var(--color-bg-secondary);
+  }
+}
+
+/* Responsive Typography */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+  
+  h2 {
+    font-size: 2rem;
+  }
+  
+  h3 {
+    font-size: 1.75rem;
+  }
+  
+  h4 {
+    font-size: 1.5rem;
+  }
+  
+  .container {
+    padding: 0 var(--space-4);
+  }
+
+  .section {
+    padding: var(--space-8) 0;
+  }
+  
+  .section-sm {
+    padding: var(--space-6) 0;
+  }
+}
+
+/* ============================================
+   PropertyCard Hover Effects (Global)
+   ============================================ */
+
+.property-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), 
+              box-shadow 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+  will-change: transform;
+}
+
+.property-card:hover {
+  transform: translateY(-12px) scale(1.02);
+}
+
+.property-card-wrapper {
+  position: relative;
+  background: white;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.property-card:hover .property-card-wrapper {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  transform: perspective(1000px) rotateX(2deg);
+}
+
+.property-card-image {
+  position: relative;
+  aspect-ratio: 16/11;
+  overflow: hidden;
+  background: var(--color-bg-dark);
+}
+
+.property-card .property-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  display: block;
+  will-change: transform;
+}
+
+.property-card:hover .property-image {
+  transform: scale(1.1);
+}
+
+/* Badge */
+.property-badge {
+  position: absolute;
+  top: 1rem;
+  left: 0;
+  background: var(--color-secondary-dark);
+  color: var(--color-text-inverse);
+  padding: 0.5rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  z-index: 2;
+  clip-path: polygon(0 0, 100% 0, 90% 100%, 0% 100%);
+  box-shadow: var(--shadow-md);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: left center;
+}
+
+.property-card:hover .property-badge {
+  transform: translateX(8px) scale(1.08);
+  background: var(--color-secondary-light);
+  box-shadow: 0 8px 20px rgba(212, 184, 150, 0.4);
+}
+
+/* Info Box - debajo de la imagen */
+.property-info-box {
+  position: relative;
+  background: var(--color-primary);
+  padding: 1.25rem 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.property-card:hover .property-info-box {
+  background: var(--color-primary-light);
+}
+
+/* Price */
+.property-price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+  margin-bottom: 0.5rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  line-height: 1.2;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.property-card:hover .property-price {
+  transform: scale(1.05);
+  color: var(--color-secondary-light);
+}
+
+/* Title */
+.property-card .property-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: white;
+  line-height: 1.3;
+  transition: transform 0.3s ease 0.05s;
+}
+
+.property-card:hover .property-title {
+  transform: translateX(4px);
+}
+
+/* Address */
+.property-card .property-address {
+  color: var(--color-secondary-light);
+  font-size: 0.8125rem;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: transform 0.3s ease 0.1s;
+}
+
+.property-card .property-address::before {
+  content: '📍';
+  font-size: 0.75rem;
+}
+
+.property-card:hover .property-address {
+  transform: translateX(4px);
+}
+
+/* Specs */
+.property-specs {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 0.5rem 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  transition: transform 0.3s ease 0.15s;
+}
+
+.property-card:hover .property-specs {
+  transform: translateX(4px);
+}
+
+.spec-item {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: white;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.property-card:hover .spec-item {
+  transform: scale(1.05);
+}
+
+.spec-icon {
+  color: var(--color-secondary);
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.property-card:hover .spec-icon {
+  transform: scale(1.15) rotate(8deg);
+  color: var(--color-secondary-light);
+}
+
+/* PropertyCard Responsive */
+@media (max-width: 768px) {
+  .property-card:hover {
+    transform: translateY(-8px) scale(1.01);
+  }
+  
+  .property-card-image {
+    aspect-ratio: 4/3;
+  }
+  
+  .property-info-box {
+    padding: 1rem 1.25rem;
+  }
+  
+  .property-price {
+    font-size: 1.25rem;
+  }
+  
+  .property-card .property-title {
+    font-size: 1rem;
+  }
+  
+  .property-card .property-address {
+    font-size: 0.75rem;
+  }
+  
+  .property-specs {
+    grid-template-columns: repeat(2, auto);
+    gap: 0.5rem;
+    padding-top: 0.625rem;
+  }
+  
+  .spec-item {
+    font-size: 0.75rem;
+  }
+  
+  .spec-icon {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}
+
+/* ============================================
+   Navbar Navigation Links (Global)
+   ============================================ */
+
+.nav-link-desktop {
+  position: relative;
+  padding: 0.5rem 0;
+  transition: color 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.5;
+  height: auto;
+}
+
+.nav-link-desktop::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #ffffff;
+  transition: width 0.3s ease;
+}
+
+.nav-link-desktop:hover {
+  color: #ffffff !important;
+}
+
+.nav-link-desktop:hover::after {
+  width: 100%;
+}
+
+.nav-link-desktop.active {
+  color: var(--color-secondary, #d4b896) !important;
+}
+
+.nav-link-desktop.active::after {
+  width: 100%;
+  background: var(--color-secondary, #d4b896);
+}

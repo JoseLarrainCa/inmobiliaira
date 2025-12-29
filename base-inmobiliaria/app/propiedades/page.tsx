@@ -29,7 +29,7 @@ export default function PropiedadesPage() {
     return true;
   });
 
-  const comunas = ['Las Condes', 'Providencia', 'Vitacura', 'La Reina', 'Ñuñoa', 'Lo Barnechea'];
+  const comunas = ['Puerto Natales', 'El Calafate', 'Paillaco', 'Osorno', 'Coyhaique', 'Puerto Varas', 'Valdivia', 'Temuco', 'Punta Arenas', 'Castro'];
 
   return (
     <div className="marketplace-page">
@@ -45,8 +45,8 @@ export default function PropiedadesPage() {
       <div className="marketplace-content">
         <div className="container">
           <div className="marketplace-layout">
-            {/* Sidebar con filtros */}
-            <aside className="filters-sidebar">
+            {/* Barra horizontal de filtros */}
+            <div className="filters-bar">
               <div className="filter-section">
                 <h3 className="filter-title">Tipo de Operación</h3>
                 <div className="filter-tabs">
@@ -83,6 +83,11 @@ export default function PropiedadesPage() {
                   <option value="departamento">Departamento</option>
                   <option value="terreno">Terreno</option>
                   <option value="oficina">Oficina</option>
+                  <option value="estancia">Estancia</option>
+                  <option value="campo">Campo</option>
+                  <option value="parcela">Parcela</option>
+                  <option value="macrolote">Macrolote</option>
+                  <option value="reserva">Reserva</option>
                 </select>
               </div>
 
@@ -143,7 +148,7 @@ export default function PropiedadesPage() {
               </div>
 
               <button
-                className="btn btn-secondary w-full"
+                className="btn btn-secondary filter-clear-btn"
                 onClick={() => {
                   setOperation('all');
                   setPropertyType('all');
@@ -154,7 +159,7 @@ export default function PropiedadesPage() {
               >
                 Limpiar Filtros
               </button>
-            </aside>
+            </div>
 
             {/* Resultados */}
             <div className="results-section">
@@ -203,32 +208,36 @@ export default function PropiedadesPage() {
         }
 
         .marketplace-layout {
-          display: grid;
-          grid-template-columns: 300px 1fr;
-          gap: var(--space-8);
-        }
-
-        .filters-sidebar {
           display: flex;
           flex-direction: column;
           gap: var(--space-6);
-          position: sticky;
-          top: 100px;
-          height: fit-content;
         }
 
-        .filter-section {
+        .filters-bar {
+          display: flex;
+          flex-wrap: wrap;
+          gap: var(--space-4);
           background: white;
           padding: var(--space-4);
           border-radius: var(--radius-lg);
           border: 1px solid var(--color-border);
+          align-items: flex-start;
+        }
+
+        .filter-section {
+          display: flex;
+          flex-direction: column;
+          gap: var(--space-2);
+          min-width: fit-content;
+          flex-shrink: 0;
         }
 
         .filter-title {
-          font-size: 1rem;
+          font-size: 0.875rem;
           font-weight: 600;
-          margin-bottom: var(--space-3);
+          margin-bottom: var(--space-2);
           color: var(--color-text-primary);
+          white-space: nowrap;
         }
 
         .filter-tabs {
@@ -258,7 +267,7 @@ export default function PropiedadesPage() {
         }
 
         .filter-select {
-          width: 100%;
+          min-width: 150px;
           padding: var(--space-2) var(--space-3);
           border: 2px solid var(--color-border);
           border-radius: var(--radius-md);
@@ -273,8 +282,8 @@ export default function PropiedadesPage() {
         }
 
         .filter-buttons {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
+          display: flex;
+          flex-wrap: wrap;
           gap: var(--space-2);
         }
 
@@ -306,7 +315,7 @@ export default function PropiedadesPage() {
         }
 
         .filter-input {
-          flex: 1;
+          width: 100px;
           padding: var(--space-2);
           border: 2px solid var(--color-border);
           border-radius: var(--radius-md);
@@ -316,6 +325,15 @@ export default function PropiedadesPage() {
         .filter-input:focus {
           outline: none;
           border-color: var(--color-primary);
+        }
+
+        .filter-clear-btn {
+          align-self: flex-end;
+          padding: var(--space-2) var(--space-4);
+          font-size: 0.875rem;
+          margin-left: auto;
+          white-space: nowrap;
+          height: fit-content;
         }
 
         .results-section {
@@ -348,21 +366,52 @@ export default function PropiedadesPage() {
         }
 
         @media (max-width: 1024px) {
-          .marketplace-layout {
-            grid-template-columns: 1fr;
+          .filters-bar {
+            gap: var(--space-3);
           }
 
-          .filters-sidebar {
-            position: static;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: var(--space-4);
+          .filter-section {
+            min-width: 140px;
+          }
+
+          .filter-select {
+            min-width: 140px;
           }
         }
 
         @media (max-width: 768px) {
-          .filters-sidebar {
-            grid-template-columns: 1fr;
+          .filters-bar {
+            flex-direction: column;
+            align-items: stretch;
+          }
+
+          .filter-section {
+            width: 100%;
+          }
+
+          .filter-select {
+            width: 100%;
+            min-width: 100%;
+          }
+
+          .filter-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+          }
+
+          .price-inputs {
+            flex-direction: column;
+            align-items: stretch;
+          }
+
+          .filter-input {
+            width: 100%;
+          }
+
+          .filter-clear-btn {
+            align-self: stretch;
+            margin-left: 0;
+            width: 100%;
           }
 
           .properties-grid {

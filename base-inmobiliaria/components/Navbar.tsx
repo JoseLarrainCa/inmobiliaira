@@ -79,47 +79,76 @@ export default function Navbar({ initialTransparent = false }: NavbarProps) {
     }
   }, [pathname]);
 
+  // Limpiar activeSection cuando no estamos en la página principal
+  useEffect(() => {
+    if (pathname !== '/') {
+      setActiveSection('');
+    }
+  }, [pathname]);
+
   // Scroll spy: detectar sección activa en viewport
   useEffect(() => {
     if (pathname !== '/') return;
 
-    const sections = ['propiedades', 'servicios', 'testimonios', 'nuestro-equipo', 'contacto'];
-    const observers: IntersectionObserver[] = [];
-
-    sections.forEach((sectionId) => {
-      const element = document.getElementById(sectionId);
-      if (!element) return;
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setActiveSection(sectionId);
-            }
-          });
-        },
-        {
-          threshold: 0.3,
-          rootMargin: '-100px 0px -50% 0px'
+    // Orden de las secciones según aparecen en la página (solo las que tienen link en el menú con sectionId)
+    const sections = ['nuestro-equipo', 'testimonios', 'servicios', 'contacto'];
+    
+    const handleScroll = () => {
+      const navbarHeight = 80;
+      const scrollY = window.scrollY;
+      const viewportHeight = window.innerHeight;
+      const viewportCenter = scrollY + navbarHeight + (viewportHeight - navbarHeight) / 2;
+      
+      let closestSection = '';
+      let closestDistance = Infinity;
+      
+      sections.forEach((sectionId) => {
+        const element = document.getElementById(sectionId);
+        if (!element) return;
+        
+        const rect = element.getBoundingClientRect();
+        const sectionTop = scrollY + rect.top;
+        const sectionBottom = sectionTop + rect.height;
+        const sectionCenter = sectionTop + rect.height / 2;
+        
+        // Verificar si la sección está visible en el viewport (con margen para navbar)
+        const isVisible = rect.top < viewportHeight - 100 && rect.bottom > navbarHeight + 50;
+        
+        if (isVisible) {
+          // Calcular distancia al centro del viewport
+          const distance = Math.abs(sectionCenter - viewportCenter);
+          if (distance < closestDistance) {
+            closestDistance = distance;
+            closestSection = sectionId;
+          }
         }
-      );
-
-      observer.observe(element);
-      observers.push(observer);
-    });
-
-    return () => {
-      observers.forEach((observer) => observer.disconnect());
+      });
+      
+      // Solo actualizar si encontramos una sección visible
+      if (closestSection && closestSection !== activeSection) {
+        setActiveSection(closestSection);
+      } else if (!closestSection && scrollY < 200) {
+        // Si estamos muy arriba (hero), no marcar ninguna sección
+        setActiveSection('');
+      }
     };
-  }, [pathname]);
+    
+    // Ejecutar al montar y en cada scroll
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [pathname, activeSection]);
 
   const navLinks = [
     { href: '/propiedades', label: 'Propiedades', sectionId: null, isPage: true },
-    { href: '/#servicios', label: 'Servicios', sectionId: 'servicios', isPage: false },
-    { href: '/#testimonios', label: 'Testimonios', sectionId: 'testimonios', isPage: false },
     { href: '/#nuestro-equipo', label: 'Nuestro Equipo', sectionId: 'nuestro-equipo', isPage: false },
-    { href: '/blog', label: 'Blog', sectionId: null, isPage: true },
+    { href: '/#testimonios', label: 'Testimonios', sectionId: 'testimonios', isPage: false },
+    { href: '/#servicios', label: 'Servicios', sectionId: 'servicios', isPage: false },
     { href: '/#contacto', label: 'Contacto', sectionId: 'contacto', isPage: false },
+    { href: '/blog', label: 'Blog', sectionId: null, isPage: true },
   ];
 
   // Estilos condicionales basados en isScrolled y initialTransparent
@@ -140,13 +169,13 @@ export default function Navbar({ initialTransparent = false }: NavbarProps) {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex gap-8">
+          <div className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
               link.isPage ? (
                 <Link 
                   key={link.href} 
                   href={link.href} 
-                  className="nav-link-desktop text-white font-medium"
+                  className={`nav-link-desktop text-white font-medium inline-flex items-center py-2 ${pathname === link.href ? 'active' : ''}`}
                   style={{ textShadow: '0 2px 6px rgba(0, 0, 0, 0.8)' }}
                 >
                   {link.label}
@@ -156,7 +185,7 @@ export default function Navbar({ initialTransparent = false }: NavbarProps) {
                   key={link.href}
                   href={link.href}
                   onClick={(e) => link.sectionId && scrollToSection(link.sectionId, e)}
-                  className={`nav-link-desktop text-white font-medium cursor-pointer ${activeSection === link.sectionId ? 'active' : ''}`}
+                  className={`nav-link-desktop text-white font-medium cursor-pointer inline-flex items-center py-2 ${activeSection === link.sectionId ? 'active' : ''}`}
                   style={{ textShadow: '0 2px 6px rgba(0, 0, 0, 0.8)' }}
                 >
                   {link.label}
@@ -246,7 +275,7 @@ export default function Navbar({ initialTransparent = false }: NavbarProps) {
         )}
       </div>
 
-      <style jsx>{`
+      <style jsx global>{`
         .navbar {
           position: fixed;
           top: 0;
@@ -262,50 +291,6 @@ export default function Navbar({ initialTransparent = false }: NavbarProps) {
           align-items: center;
           justify-content: space-between;
           gap: 2rem;
-        }
-
-        /* Estilos para links de navegación en desktop */
-        .nav-link-desktop {
-          position: relative;
-          padding: 0.5rem 0;
-          transition: color 0.3s ease;
-        }
-
-        .nav-link-desktop::after {
-          content: '';
-          position: absolute;
-          bottom: 0;
-          left: 0;
-          width: 0;
-          height: 2px;
-          background: linear-gradient(90deg, #fbbf24, #f59e0b);
-          transition: width 0.3s ease;
-        }
-
-        .nav-link-desktop:hover {
-          color: #fbbf24 !important;
-        }
-
-        .nav-link-desktop:hover::after {
-          width: 100%;
-        }
-
-        .nav-link-desktop.active {
-          color: var(--color-secondary, #d4b896) !important;
-        }
-
-        .nav-link-desktop.active::after {
-          width: 100%;
-          background: var(--color-secondary, #d4b896);
-        }
-
-        @keyframes slideIn {
-          from {
-            width: 0;
-          }
-          to {
-            width: 100%;
-          }
         }
 
         /* Estilos para botón CTA en desktop */
@@ -327,10 +312,10 @@ export default function Navbar({ initialTransparent = false }: NavbarProps) {
 
         .navbar-cta:hover {
           background: rgba(255, 255, 255, 0.2);
-          border-color: #fbbf24;
-          color: #fbbf24;
+          border-color: #d4af37;
+          color: #d4af37;
           transform: translateY(-2px);
-          box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+          box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
         }
 
         .navbar-cta:hover::before {
@@ -368,8 +353,8 @@ export default function Navbar({ initialTransparent = false }: NavbarProps) {
         /* Estilos para botón CTA en móvil */
         .navbar-cta-mobile:hover {
           background: rgba(255, 255, 255, 0.2);
-          border-color: #fbbf24;
-          color: #fbbf24;
+          border-color: #d4af37;
+          color: #d4af37;
           transform: scale(1.02);
         }
       `}</style>
