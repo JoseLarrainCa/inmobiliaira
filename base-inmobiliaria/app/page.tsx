@@ -422,6 +422,14 @@ export default function Home() {
           flex-wrap: wrap;
         }
 
+        .hero-actions :global(.btn) {
+          color: white !important;
+        }
+
+        .hero-actions :global(.btn:hover) {
+          color: white !important;
+        }
+
         .section-header {
           text-align: center;
           margin-bottom: var(--space-12);

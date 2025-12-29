@@ -311,11 +311,11 @@ export default function Navbar({ initialTransparent = false }: NavbarProps) {
         }
 
         .navbar-cta:hover {
-          background: rgba(255, 255, 255, 0.2);
-          border-color: #d4af37;
-          color: #d4af37;
+          background: rgba(212, 184, 150, 0.15);
+          border-color: #d4b896;
+          color: #d4b896;
           transform: translateY(-2px);
-          box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+          box-shadow: 0 4px 12px rgba(212, 184, 150, 0.4);
         }
 
         .navbar-cta:hover::before {
@@ -337,12 +337,12 @@ export default function Navbar({ initialTransparent = false }: NavbarProps) {
           transform: translateY(-50%);
           width: 0;
           height: 2px;
-          background: #fbbf24;
+          background: #d4b896;
           transition: width 0.3s ease;
         }
 
         .mobile-nav-link:hover {
-          color: #fbbf24 !important;
+          color: #d4b896 !important;
           padding-left: 1.5rem;
         }
 
@@ -352,9 +352,9 @@ export default function Navbar({ initialTransparent = false }: NavbarProps) {
 
         /* Estilos para botón CTA en móvil */
         .navbar-cta-mobile:hover {
-          background: rgba(255, 255, 255, 0.2);
-          border-color: #d4af37;
-          color: #d4af37;
+          background: rgba(212, 184, 150, 0.15);
+          border-color: #d4b896;
+          color: #d4b896;
           transform: scale(1.02);
         }
       `}</style>
