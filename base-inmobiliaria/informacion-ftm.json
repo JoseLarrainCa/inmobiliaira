@@ -1,0 +1,235 @@
+{
+  "empresa": {
+    "nombre": "FTM",
+    "eslogan": "Tradición y confianza",
+    "descripcion": "FTM es una empresa dedicada al mundo de los servicios inmobiliarios, con ejecutivos de más de 15 años de trayectoria en el rubro.",
+    "servicios": [
+      "Gestión completa de proyectos Inmobiliarios",
+      "Corretaje de propiedades",
+      "Venta de productos innovadores para las propiedades",
+      "Asesoría y consultoría inmobiliaria"
+    ],
+    "filosofia": "Los negocios y oportunidades de nuestros clientes son nuestros propios negocios y oportunidades",
+    "diferencial": "Nos destaca en todas nuestras áreas, el sello de hacer las cosas bien, con una atención personalizada y orientados al éxito."
+  },
+  "contacto": {
+    "telefono_movil": "+(56 9) 7648 2858",
+    "telefono_fijo": "+(562) 2980-8080",
+    "email": "contacto@ftm.cl",
+    "direccion": "Av. La Dehesa n°1822 of 433, Lo Barnechea, Santiago",
+    "whatsapp": true
+  },
+  "navegacion": {
+    "menu_principal": [
+      "Inicio",
+      "Propiedades",
+      "Proyectos",
+      "Empresa",
+      "Servicios",
+      "Contacto"
+    ]
+  },
+  "proyectos": {
+    "activos": [
+      {
+        "nombre": "Edificio Domenica",
+        "url": "https://icginmobiliaria.cl/edificiodomenica/",
+        "estado": "activo"
+      },
+      {
+        "nombre": "Edificio Parque",
+        "url": "https://icginmobiliaria.cl/edificioparque/",
+        "estado": "activo"
+      },
+      {
+        "nombre": "Solanas de Marbella",
+        "url": "https://icginmobiliaria.cl/solanas_marbella/",
+        "estado": "activo"
+      }
+    ],
+    "vendidos": [
+      "Edificio Lumina",
+      "Punta Tenglo",
+      "Parque Roman Díaz",
+      "Parque Belarmino",
+      "Parque Covarrubias",
+      "Parque Luis Carrera",
+      "Parque Nuncio Laghi"
+    ]
+  },
+  "servicios_detallados": {
+    "consultoria_e_inversiones": {
+      "titulo": "CONSULTORIA E INVERSIONES",
+      "cita": "Si quieres ir rápido, ve solo. Si quieres llegar lejos, ve acompañado (Proverbio Africano)",
+      "descripcion": "En FTM te asesoramos y ayudamos a rentabilizar al máximo tu dinero. Realizamos asesorías de inversión a privados para diferentes rubros como Minería, Inmobiliario y Tecnología. No sólo recomendamos la mejor alternativa de inversión sino que también administramos tus fondos, ayudándote a consolidar tu patrimonio. Nuestra experiencia en evaluación de proyectos y años en la aplicación y evaluación de nuevas herramientas, nos permite acompañarte en tu decisión de inversión."
+    },
+    "innovacion_y_tecnologia": {
+      "titulo": "INNOVACIÓN Y TECNOLOGÍA",
+      "cita": "El hombre no puede descubrir nuevos océanos a menos que tenga el coraje de perder de vista la costa (Andre Gide)",
+      "descripcion": "En FTM nos encargamos de proponerte las más recientes innovaciones tecnológicas tanto a empresas inmobiliarias como particulares. La diferenciación de nuestros clientes es nuestro constante objetivo, complementando innovación con seguridad y a bajo costo."
+    }
+  },
+  "busqueda_propiedades": {
+    "filtros": {
+      "comunas": [
+        "Cualquiera",
+        "La Florida",
+        "La Reina",
+        "Las Condes",
+        "Ñuñoa",
+        "Providencia",
+        "Vitacura"
+      ],
+      "tipo_operacion": [
+        "Cualquiera",
+        "Venta",
+        "Arriendo",
+        "Administracion"
+      ],
+      "tipo_propiedad": [
+        "Todas",
+        "Casa",
+        "Departamento",
+        "Oficina",
+        "Sitio",
+        "Local",
+        "Terreno"
+      ],
+      "dormitorios": [
+        "Cualquiera",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "rango_uf": {
+        "desde": [
+          "Cualquiera",
+          "UF 1000",
+          "UF 3000",
+          "UF 5000",
+          "UF 8000",
+          "UF 10000"
+        ],
+        "hasta": [
+          "Cualquiera",
+          "UF 1000",
+          "UF 3000",
+          "UF 5000",
+          "UF 8000",
+          "UF 10000"
+        ]
+      }
+    },
+    "ordenamiento": [
+      "Valor, más bajo al más alto",
+      "Valor, más alto al más bajo"
+    ]
+  },
+  "propiedades_destacadas": [
+    {
+      "id": 4,
+      "nombre": "PRINCIPE DE GALES / MATEO DE TORO Y ZAMBRANO",
+      "comuna": "La Reina",
+      "precio_uf": 0,
+      "precio_pesos": 0,
+      "metros_utiles": null,
+      "dormitorios": 4,
+      "banos": 3,
+      "tipo_operacion": null,
+      "url": "https://ftm.cl/propiedad/4"
+    },
+    {
+      "id": 7,
+      "nombre": "HERIBERTO COVARRUBIAS / SIMON BOLIVAR",
+      "comuna": "Ñuñoa",
+      "precio_uf": 21,
+      "precio_pesos": 846124,
+      "metros_utiles": null,
+      "dormitorios": 2,
+      "banos": 2,
+      "tipo_operacion": "Arriendo",
+      "url": "https://ftm.cl/propiedad/7"
+    },
+    {
+      "id": 8,
+      "nombre": "Nuncio Laghi / Américo Vespucio",
+      "comuna": "Ñuñoa",
+      "precio_uf": 3950,
+      "precio_pesos": 156910274,
+      "metros_utiles": null,
+      "dormitorios": 1,
+      "banos": 1,
+      "tipo_operacion": "Venta",
+      "url": "https://ftm.cl/propiedad/8"
+    },
+    {
+      "id": 9,
+      "nombre": "Metro Plaza Egaña",
+      "comuna": "Ñuñoa",
+      "precio_uf": 6400,
+      "precio_pesos": 254234368,
+      "metros_utiles": null,
+      "dormitorios": 3,
+      "banos": 2,
+      "tipo_operacion": "Venta",
+      "url": "https://ftm.cl/propiedad/9"
+    },
+    {
+      "id": 5,
+      "nombre": "Julia Berstein / Larrain",
+      "comuna": "La Reina",
+      "precio_uf": 16300,
+      "precio_pesos": 647503156,
+      "metros_utiles": null,
+      "dormitorios": 5,
+      "banos": 6,
+      "tipo_operacion": "Venta",
+      "url": "https://ftm.cl/propiedad/5"
+    },
+    {
+      "id": 40,
+      "nombre": "PRINCIPE DE GALES / MATEO DE TORO Y ZAMBRANO",
+      "comuna": "La Reina",
+      "precio_uf": 480000,
+      "precio_pesos": 19067577600,
+      "metros_utiles": null,
+      "dormitorios": 4,
+      "banos": 3,
+      "tipo_operacion": "Arriendo",
+      "url": "https://ftm.cl/propiedad/40"
+    }
+  ],
+  "formulario_contacto": {
+    "campos": [
+      "Nombre",
+      "Apellido",
+      "Email",
+      "Teléfono",
+      "Mensaje"
+    ],
+    "titulo": "Envíanos un mensaje con tu consulta"
+  },
+  "tecnologia": {
+    "plataforma": "Inmobi Data Manager - v3.0",
+    "url_plataforma": "https://inmobi.cl"
+  },
+  "video": {
+    "canal_youtube": "Tren Inmobiliario",
+    "url_canal": "https://www.youtube.com/channel/UCeVLcm7EaxaWjieWud3TN9g",
+    "video_destacado": {
+      "titulo": "ESPECIAL: FTM GESTIÓN INMOBILIARIA",
+      "url": "https://www.youtube.com/watch?v=Yr3GMmixvBA"
+    }
+  },
+  "mapa": {
+    "coordenadas": {
+      "latitud": -33.355674,
+      "longitud": -70.517936,
+      "zoom": 17
+    },
+    "url_google_maps": "https://goo.gl/GbxXiB"
+  },
+  "copyright": "Copyright 2025 - FTM - Todos los derechos reservados."
+}
+

@@ -165,7 +165,7 @@ export default function Navbar({ initialTransparent = false }: NavbarProps) {
       <div className="container">
         <div className="navbar-content">
           <Link href="/" className="text-white font-bold text-2xl hover:text-white" style={{ fontFamily: 'var(--font-heading)', textShadow: '0 2px 8px rgba(0, 0, 0, 0.8)' }}>
-            <span>InmoChile</span>
+            <span>Produncan</span>
           </Link>
 
           {/* Desktop Navigation */}

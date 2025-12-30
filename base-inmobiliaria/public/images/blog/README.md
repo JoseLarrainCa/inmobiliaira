@@ -16,3 +16,4 @@ Esta carpeta contiene las imágenes de los artículos del blog.
 - Aspecto recomendado: 16:10 o 4:3
 - Tamaño de archivo: Optimizado para web (< 500KB por imagen)
 
+

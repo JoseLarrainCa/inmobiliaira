@@ -245,3 +245,4 @@ playsInline  // ← Crítico para iOS
 **Versión**: 1.0
 
 
+

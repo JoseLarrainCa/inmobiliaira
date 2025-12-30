@@ -29,7 +29,7 @@ export default function RootLayout({
   return (
     <html lang="es-CL">
       <head>
-        <title>InmoChile - Propiedades en Venta y Arriendo</title>
+        <title>Produncan - Propiedades en Venta y Arriendo</title>
         <meta name="description" content="Encuentra tu próxima propiedad en Chile. Casas, departamentos y terrenos en las mejores zonas. Más de 15 años de experiencia." />
         <meta name="keywords" content="propiedades, inmobiliaria, casas, departamentos, chile, santiago" />
       </head>

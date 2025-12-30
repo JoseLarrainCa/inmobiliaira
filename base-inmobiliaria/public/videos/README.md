@@ -37,3 +37,4 @@ ffmpeg -i input.mp4 -vcodec h264 -acodec aac -strict -2 -b:v 2M -vf scale=1920:1
 Actualmente el sitio usa un video de Coverr como placeholder. Reemplázalo con tu propio video para producción.
 
 
+

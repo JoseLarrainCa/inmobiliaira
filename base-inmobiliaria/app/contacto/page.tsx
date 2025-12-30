@@ -1,22 +1,8 @@
 'use client';
 
-import { useState } from 'react';
-import Button from '@/components/Button';
+import ContactForm from '@/components/ContactForm';
 
 export default function ContactoPage() {
-  const [formData, setFormData] = useState({
-    nombre: '',
-    email: '',
-    telefono: '',
-    asunto: 'comprar',
-    mensaje: '',
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Aquí iría la lógica de envío del formulario
-    alert('¡Gracias por contactarnos! Te responderemos en menos de 24 horas.');
-  };
 
   return (
     <div className="contacto-page">
@@ -33,84 +19,7 @@ export default function ContactoPage() {
         <div className="container">
           <div className="content-grid">
             {/* Formulario */}
-            <div className="form-container">
-              <h2>Envíanos un Mensaje</h2>
-              <form onSubmit={handleSubmit}>
-                <div className="form-group">
-                  <label htmlFor="nombre">
-                    Nombre completo <span className="required">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="nombre"
-                    placeholder="Tu nombre"
-                    value={formData.nombre}
-                    onChange={(e) => setFormData({ ...formData, nombre: e.target.value })}
-                    required
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="email">
-                    Email <span className="required">*</span>
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    placeholder="tu@email.com"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    required
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="telefono">
-                    Teléfono <span className="required">*</span>
-                  </label>
-                  <input
-                    type="tel"
-                    id="telefono"
-                    placeholder="+56 9 1234 5678"
-                    value={formData.telefono}
-                    onChange={(e) => setFormData({ ...formData, telefono: e.target.value })}
-                    required
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="asunto">
-                    Asunto <span className="required">*</span>
-                  </label>
-                  <select
-                    id="asunto"
-                    value={formData.asunto}
-                    onChange={(e) => setFormData({ ...formData, asunto: e.target.value })}
-                    required
-                  >
-                    <option value="comprar">Quiero comprar</option>
-                    <option value="vender">Quiero vender</option>
-                    <option value="consulta">Consulta sobre una propiedad</option>
-                    <option value="otro">Otro</option>
-                  </select>
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="mensaje">Mensaje</label>
-                  <textarea
-                    id="mensaje"
-                    rows={6}
-                    placeholder="Cuéntanos cómo podemos ayudarte..."
-                    value={formData.mensaje}
-                    onChange={(e) => setFormData({ ...formData, mensaje: e.target.value })}
-                  />
-                </div>
-
-                <Button type="submit" className="submit-btn">
-                  Enviar Mensaje
-                </Button>
-              </form>
-            </div>
+            <ContactForm />
 
             {/* Información de Contacto */}
             <div className="info-container">
@@ -263,66 +172,6 @@ export default function ContactoPage() {
           gap: var(--space-12);
         }
 
-        /* Formulario */
-        .form-container {
-          background: white;
-          padding: var(--space-8);
-          border-radius: var(--radius-lg);
-          box-shadow: var(--shadow-lg);
-        }
-
-        .form-container h2 {
-          font-size: 2rem;
-          margin-bottom: var(--space-6);
-          color: var(--color-primary);
-        }
-
-        .form-group {
-          margin-bottom: var(--space-4);
-        }
-
-        .form-group label {
-          display: block;
-          font-size: 0.875rem;
-          font-weight: 600;
-          color: var(--color-text-primary);
-          margin-bottom: var(--space-2);
-        }
-
-        .required {
-          color: var(--color-error);
-        }
-
-        .form-group input,
-        .form-group textarea,
-        .form-group select {
-          width: 100%;
-          padding: var(--space-3);
-          border: 2px solid var(--color-border);
-          border-radius: var(--radius-md);
-          font-size: 1rem;
-          font-family: inherit;
-          transition: border-color 0.2s, box-shadow 0.2s;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus,
-        .form-group select:focus {
-          outline: none;
-          border-color: var(--color-primary);
-          box-shadow: 0 0 0 3px rgba(26, 60, 52, 0.1);
-        }
-
-        .form-group textarea {
-          resize: vertical;
-          min-height: 120px;
-        }
-
-        .form-container :global(.submit-btn) {
-          width: 100%;
-          margin-top: var(--space-4);
-        }
-
         /* Info Container */
         .info-container {
           display: flex;
@@ -460,13 +309,11 @@ export default function ContactoPage() {
             padding: var(--space-12) 0;
           }
 
-          .form-container,
           .contact-info,
           .social-section {
             padding: var(--space-6);
           }
 
-          .form-container h2,
           .info-container h2 {
             font-size: 1.5rem;
           }
