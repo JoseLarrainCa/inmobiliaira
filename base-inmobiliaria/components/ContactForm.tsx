@@ -6,7 +6,9 @@ import Button from '@/components/Button';
 export default function ContactForm() {
   const [formData, setFormData] = useState({
     nombre: '',
+    apellido: '',
     email: '',
+    telefono: '',
     mensaje: '',
   });
 
@@ -17,7 +19,9 @@ export default function ContactForm() {
     // Reset form
     setFormData({
       nombre: '',
+      apellido: '',
       email: '',
+      telefono: '',
       mensaje: '',
     });
   };
@@ -50,6 +54,22 @@ export default function ContactForm() {
             </div>
 
             <div className="form-group">
+              <label htmlFor="apellido">
+                Apellido <span className="required">*</span>
+              </label>
+              <input
+                type="text"
+                id="apellido"
+                placeholder="Tu apellido"
+                value={formData.apellido}
+                onChange={handleChange}
+                required
+              />
+            </div>
+          </div>
+
+          <div className="form-row-middle">
+            <div className="form-group">
               <label htmlFor="email">
                 Email <span className="required">*</span>
               </label>
@@ -62,9 +82,23 @@ export default function ContactForm() {
                 required
               />
             </div>
+
+            <div className="form-group">
+              <label htmlFor="telefono">
+                Teléfono <span className="required">*</span>
+              </label>
+              <input
+                type="tel"
+                id="telefono"
+                placeholder="+56 9 1234 5678"
+                value={formData.telefono}
+                onChange={handleChange}
+                required
+              />
+            </div>
           </div>
 
-          <div className="form-row-middle">
+          <div className="form-row-bottom">
             <div className="form-group">
               <label htmlFor="mensaje">
                 Mensaje <span className="required">*</span>
@@ -108,6 +142,13 @@ export default function ContactForm() {
         }
 
         .form-row-middle {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: var(--space-4);
+          margin-bottom: var(--space-4);
+        }
+
+        .form-row-bottom {
           margin-bottom: var(--space-4);
         }
 
@@ -169,7 +210,8 @@ export default function ContactForm() {
             padding: var(--space-4);
           }
 
-          .form-row-top {
+          .form-row-top,
+          .form-row-middle {
             grid-template-columns: 1fr;
             gap: var(--space-3);
           }

@@ -199,10 +199,10 @@ export default function Home() {
         <div className="hero-content">
           <div className="container">
             <h1 className="hero-title">
-              Encuentra tu próximo hogar en el sur de Chile
+              FTM - Tradición y Confianza
             </h1>
             <p className="hero-subtitle">
-              En Produncan somos especialistas en la venta de terrenos en el sur de Chile. Proveemos estancias, campos, parcelas y hoteles.
+              Empresa dedicada al mundo de los servicios inmobiliarios, con ejecutivos de más de 15 años de trayectoria en el rubro.
             </p>
             <div className="hero-actions">
               <Button href="/propiedades" size="large">
@@ -292,29 +292,29 @@ export default function Home() {
             <div className="service-card">
               <div className="service-overlay"></div>
               <div className="service-content">
-                <h3>Vende tu Propiedad</h3>
-                <p>Gestionamos la venta de tu inmueble acompañándote en todo el proceso.</p>
+                <h3>Gestión Completa de Proyectos Inmobiliarios</h3>
+                <p>Gestionamos integralmente proyectos inmobiliarios con más de 15 años de experiencia en el rubro.</p>
               </div>
             </div>
             <div className="service-card">
               <div className="service-overlay"></div>
               <div className="service-content">
-                <h3>Diseño y Ejecución de Proyectos</h3>
-                <p>Te asesoramos en cómo desarrollar tu proyecto facilitando toda nuestra experiencia.</p>
+                <h3>Corretaje de Propiedades</h3>
+                <p>Servicios profesionales de intermediación en compra, venta y arriendo de propiedades.</p>
               </div>
             </div>
             <div className="service-card">
               <div className="service-overlay"></div>
               <div className="service-content">
-                <h3>Construcción de Casas y Bodegas</h3>
-                <p>Variedad de viviendas que se ajustan a tus necesidades específicas.</p>
+                <h3>Asesoría y Consultoría Inmobiliaria</h3>
+                <p>Asesoramiento experto para tomar las mejores decisiones en el mercado inmobiliario.</p>
               </div>
             </div>
             <div className="service-card">
               <div className="service-overlay"></div>
               <div className="service-content">
-                <h3>Servicios Legales</h3>
-                <p>Asesoría legal en la compra, venta y arrendamiento de propiedades.</p>
+                <h3>Productos Innovadores</h3>
+                <p>Venta de productos innovadores para propiedades con tecnología de punta.</p>
               </div>
             </div>
           </div>

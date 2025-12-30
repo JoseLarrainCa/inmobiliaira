@@ -29,9 +29,9 @@ export default function RootLayout({
   return (
     <html lang="es-CL">
       <head>
-        <title>Produncan - Propiedades en Venta y Arriendo</title>
-        <meta name="description" content="Encuentra tu próxima propiedad en Chile. Casas, departamentos y terrenos en las mejores zonas. Más de 15 años de experiencia." />
-        <meta name="keywords" content="propiedades, inmobiliaria, casas, departamentos, chile, santiago" />
+        <title>FTM - Tradición y confianza</title>
+        <meta name="description" content="FTM es una empresa dedicada al mundo de los servicios inmobiliarios, con ejecutivos de más de 15 años de trayectoria en el rubro. Tradición y confianza." />
+        <meta name="keywords" content="propiedades, inmobiliaria, casas, departamentos, chile, santiago, ftm, venta, arriendo" />
       </head>
       <body
         className={`${inter.variable} ${playfair.variable} antialiased`}

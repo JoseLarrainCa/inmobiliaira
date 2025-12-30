@@ -35,7 +35,7 @@ export default function AboutUsSection() {
   return (
     <section 
       ref={sectionRef as React.RefObject<HTMLElement>}
-      id="nuestro-equipo"
+      id="empresa"
       className={`section section-alt ${isVisible ? 'fade-in-up' : ''}`}
       style={{
         padding: '4rem 0',
@@ -60,43 +60,99 @@ export default function AboutUsSection() {
               marginBottom: '1.5rem',
             }}
           >
-            Conoce a Nuestro Equipo
+            EMPRESA
           </h2>
-          <p 
-            style={{ 
-              fontSize: '1.25rem', 
-              color: '#6b7280',
-              maxWidth: '48rem',
-              margin: '0 auto',
-            }}
-          >
-            En nuestra empresa, combinamos años de experiencia y una pasión
-            inquebrantable por el mercado inmobiliario para ofrecerte un
-            servicio excepcional.
-          </p>
         </div>
 
-        <div style={{ marginTop: '3rem' }}>
-          <AgentProfile
-            name="Kumara Wilcoxon"
-            title="Agente Inmobiliario Principal"
-            bio="Con más de 20 años de experiencia, Kumara Wilcoxon es el rostro del mercado inmobiliario de lujo en Austin, Texas. Ha vendido más de $2.5 mil millones a lo largo de su carrera y es reconocida como la agente número 1 por Austin Business Journal por cinco años consecutivos."
-            imageUrl="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&h=800&fit=crop&q=80"
-            hoverImageUrl="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&h=800&fit=crop&q=80"
-            imagePosition="left"
-            scrollDirection="left"
-          />
+        <div style={{ maxWidth: '900px', margin: '0 auto' }}>
+          <div style={{ marginBottom: '2rem' }}>
+            <p 
+              style={{ 
+                fontSize: '1.125rem', 
+                color: '#4b5563',
+                lineHeight: '1.8',
+                marginBottom: '1.5rem',
+              }}
+            >
+              FTM es una empresa dedicada al mundo de los servicios inmobiliarios, con
+              ejecutivos de más de 15 años de trayectoria en el rubro.
+            </p>
+            <p 
+              style={{ 
+                fontSize: '1.125rem', 
+                color: '#4b5563',
+                lineHeight: '1.8',
+                marginBottom: '1.5rem',
+              }}
+            >
+              Parte de los servicios que ofrecemos son, Gestión completa de proyectos
+              Inmobiliarios, corretaje de propiedades, venta de productos innovadores para las
+              propiedades y asesoría y consultoría inmobiliaria.
+            </p>
+            <p 
+              style={{ 
+                fontSize: '1.125rem', 
+                color: '#4b5563',
+                lineHeight: '1.8',
+                marginBottom: '1.5rem',
+              }}
+            >
+              Nos destaca en todas nuestras áreas, el sello de hacer las cosas bien, con una
+              atención personalizada y orientados al éxito.
+            </p>
+            <p 
+              style={{ 
+                fontSize: '1.25rem', 
+                color: '#1f2937',
+                lineHeight: '1.8',
+                fontStyle: 'italic',
+                fontWeight: 600,
+                marginTop: '2rem',
+                padding: '1.5rem',
+                background: '#f9fafb',
+                borderRadius: '8px',
+                borderLeft: '4px solid var(--color-primary)',
+              }}
+            >
+              "Los negocios y oportunidades de nuestros clientes son nuestros propios negocios y
+              oportunidades"
+            </p>
+          </div>
 
-          <div style={{ marginTop: '4rem' }}>
-            <AgentProfile
-              name="Chris Cortazzo"
-              title="Icono Inmobiliario de Malibu"
-              bio="Chris Cortazzo es una institución en Malibú, sinónimo de lujo y experiencia inigualable. Su profunda conexión con la ciudad es la razón por la que celebridades y líderes empresariales confían en él para guiarlos a través de uno de los mercados inmobiliarios más exclusivos del mundo."
-              imageUrl="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=800&h=800&fit=crop&q=80"
-              hoverImageUrl="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=800&h=800&fit=crop&q=80"
-              imagePosition="right"
-              scrollDirection="right"
-            />
+          {/* Video de YouTube */}
+          <div style={{ marginTop: '3rem', textAlign: 'center' }}>
+            <div style={{ 
+              position: 'relative', 
+              paddingBottom: '56.25%', 
+              height: 0, 
+              overflow: 'hidden',
+              borderRadius: '8px',
+              boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)'
+            }}>
+              <iframe
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  width: '100%',
+                  height: '100%',
+                }}
+                src="https://www.youtube.com/embed/Yr3GMmixvBA"
+                title="ESPECIAL: FTM GESTIÓN INMOBILIARIA"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+          </div>
+
+          <div style={{ 
+            marginTop: '2rem', 
+            textAlign: 'center', 
+            color: '#6b7280',
+            fontSize: '0.875rem'
+          }}>
+            <p>Empresas FTM | Fono: (+562) 2980-8080 | <a href="mailto:contacto@ftm.cl" style={{ color: 'var(--color-primary)' }}>contacto@ftm.cl</a></p>
+            <p style={{ marginTop: '0.5rem' }}>Av. La Dehesa n°1822 of 433, Lo Barnechea, Santiago</p>
           </div>
         </div>
       </div>

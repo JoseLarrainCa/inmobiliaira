@@ -9,8 +9,8 @@ export default function ContactoPage() {
       {/* Hero */}
       <section className="hero-section">
         <div className="container">
-          <h1>Estamos Aquí para Ayudarte</h1>
-          <p className="hero-subtitle">Contáctanos y te responderemos en menos de 24 horas</p>
+          <h1>Contacto</h1>
+          <p className="hero-subtitle">FTM - Tradición y Confianza</p>
         </div>
       </section>
 
@@ -33,32 +33,8 @@ export default function ContactoPage() {
                     </svg>
                   </div>
                   <div className="info-content">
-                    <h3>Teléfono</h3>
-                    <p>+56 2 2345 6789</p>
-                  </div>
-                </div>
-
-                <div className="info-item">
-                  <div className="info-icon">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                    </svg>
-                  </div>
-                  <div className="info-content">
-                    <h3>WhatsApp</h3>
-                    <p>+56 9 8765 4321</p>
-                  </div>
-                </div>
-
-                <div className="info-item">
-                  <div className="info-icon">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
-                  </div>
-                  <div className="info-content">
-                    <h3>Email</h3>
-                    <p>contacto@inmobiliaria.cl</p>
+                    <h3>Correo Electrónico</h3>
+                    <p><a href="mailto:contacto@ftm.cl">contacto@ftm.cl</a></p>
                   </div>
                 </div>
 
@@ -71,19 +47,19 @@ export default function ContactoPage() {
                   </div>
                   <div className="info-content">
                     <h3>Dirección</h3>
-                    <p>Av. Providencia 1234, Oficina 501<br />Providencia, Santiago</p>
+                    <p><a href="https://goo.gl/GbxXiB" target="_blank" rel="noopener noreferrer">Av. La Dehesa n°1822 of 433, Lo Barnechea, Santiago</a></p>
                   </div>
                 </div>
 
                 <div className="info-item">
                   <div className="info-icon">
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                     </svg>
                   </div>
                   <div className="info-content">
-                    <h3>Horario</h3>
-                    <p>Lunes a Viernes: 9:00 - 18:00<br />Sábados: 10:00 - 14:00</p>
+                    <h3>Celular</h3>
+                    <p><a href="tel:+56229808080">+(562) 2980-8080</a></p>
                   </div>
                 </div>
               </div>
@@ -118,14 +94,14 @@ export default function ContactoPage() {
       <section className="map-section">
         <div className="map-container">
           <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3329.8976766826!2d-70.61489!3d-33.42635!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9662cf5c0f7f3c6d%3A0x8d5f8f0c0f7f3c6d!2sAv.%20Providencia%2C%20Providencia%2C%20Regi%C3%B3n%20Metropolitana!5e0!3m2!1ses!2scl!4v1234567890"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3329.8976766826!2d-70.517936!3d-33.355674!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDIxJzIwLjQiUyA3MMKwMzEnMDQuNiJX!5e0!3m2!1ses!2scl!4v1234567890"
             width="100%"
             height="450"
             style={{ border: 0 }}
             allowFullScreen
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            title="Ubicación de nuestra oficina"
+            title="Ubicación de nuestra oficina - Av. La Dehesa n°1822 of 433, Lo Barnechea, Santiago"
           />
         </div>
       </section>
