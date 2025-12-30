@@ -4,9 +4,9 @@
 
 :root {
   /* Colores Primarios */
-  --color-primary: #1a3c34;
-  --color-primary-light: #2d5a4d;
-  --color-primary-dark: #0f2620;
+  --color-primary: #1e3a5f;
+  --color-primary-light: #3d5a80;
+  --color-primary-dark: #0d1b2a;
   
   /* Colores Secundarios */
   --color-secondary: #d4b896;
@@ -25,8 +25,8 @@
   --color-text-inverse: #fafaf9;
   
   /* Acento (CTA) */
-  --color-accent: #1a3c34;
-  --color-accent-hover: #0f2620;
+  --color-accent: #1e3a5f;
+  --color-accent-hover: #0d1b2a;
   
   /* Estados */
   --color-success: #16a34a;
