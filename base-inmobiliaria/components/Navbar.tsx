@@ -152,7 +152,7 @@ export default function Navbar({ initialTransparent = false }: NavbarProps) {
   ];
 
   // Estilos condicionales basados en isScrolled y initialTransparent
-  const navbarBackground = (initialTransparent && !isScrolled) ? 'transparent' : 'rgba(26, 60, 52, 0.88)';
+  const navbarBackground = (initialTransparent && !isScrolled) ? 'transparent' : 'rgba(30, 58, 95, 0.88)';
   const navbarBorder = (initialTransparent && !isScrolled) ? 'none' : '1px solid rgba(255, 255, 255, 0.1)';
   const navbarBoxShadow = (initialTransparent && !isScrolled) ? 'none' : '0 4px 12px rgba(0, 0, 0, 0.3)';
 
