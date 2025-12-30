@@ -75,7 +75,7 @@ export default function PropertyCard({ property, variant = 'standard' }: Propert
           </p>
           
           <div className="property-specs">
-            {!isLandType && property.bedrooms > 0 && (
+            {property.bedrooms > 0 && (
               <span className="spec-item">
                 <svg className="spec-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
@@ -84,7 +84,7 @@ export default function PropertyCard({ property, variant = 'standard' }: Propert
               </span>
             )}
             
-            {!isLandType && property.bathrooms > 0 && (
+            {property.bathrooms > 0 && (
               <span className="spec-item">
                 <svg className="spec-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z" />
@@ -93,7 +93,7 @@ export default function PropertyCard({ property, variant = 'standard' }: Propert
               </span>
             )}
             
-            {!isLandType && property.parking && property.parking > 0 && (
+            {property.parking && property.parking > 0 && (
               <span className="spec-item">
                 <svg className="spec-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />

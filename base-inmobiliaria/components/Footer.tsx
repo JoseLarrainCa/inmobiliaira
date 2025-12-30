@@ -1,7 +1,5 @@
 'use client';
 
-import Link from 'next/link';
-
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
@@ -71,26 +69,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Columna 3: Páginas */}
-          <div className="footer-column">
-            <h4 className="footer-heading">PÁGINAS</h4>
-            <ul className="footer-links">
-              <li><Link href="/vender">Vende tu Propiedad con Produncan</Link></li>
-              <li><Link href="/propiedades-favoritas">Propiedades favoritas</Link></li>
-              <li><Link href="/faq">Preguntas frecuentes (FAQ)</Link></li>
-              <li><Link href="/servicios-legales">Servicios Legales</Link></li>
-              <li><Link href="/asesoria-proyectos-rurales">Asesoría en Proyectos Inmobiliarios Rurales</Link></li>
-              <li><Link href="/real-estate-brokerage-chile">Real Estate Brokerage in Chile</Link></li>
-              <li><Link href="/conoce-chile">Conoce Chile Interactívamente</Link></li>
-              <li><Link href="/blog">El Blog de Duncan</Link></li>
-              <li><Link href="/invertir-patagonia">Invertir en la Patagonia Chilena</Link></li>
-              <li><Link href="/trabaja-con-nosotros">Trabaja con Nosotros</Link></li>
-              <li><Link href="/quienes-somos">Quienes Somos</Link></li>
-              <li><Link href="/contacto">Contacto</Link></li>
-            </ul>
-          </div>
-
-          {/* Columna 4: Newsletter */}
+          {/* Columna 3: Newsletter */}
           <div className="footer-column footer-column-newsletter">
             <h4 className="footer-heading">NEWSLETTER</h4>
             <p className="footer-text">
@@ -178,23 +157,6 @@ export default function Footer() {
         }
 
         .social-link:hover {
-          color: var(--color-secondary);
-        }
-
-        .footer-links {
-          list-style: none;
-          display: flex;
-          flex-direction: column;
-          gap: var(--space-2);
-        }
-
-        .footer-links a {
-          color: var(--color-text-tertiary);
-          text-decoration: none;
-          transition: color var(--transition-base);
-        }
-
-        .footer-links a:hover {
           color: var(--color-secondary);
         }
 

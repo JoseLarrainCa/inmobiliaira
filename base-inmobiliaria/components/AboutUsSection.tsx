@@ -144,16 +144,6 @@ export default function AboutUsSection() {
               />
             </div>
           </div>
-
-          <div style={{ 
-            marginTop: '2rem', 
-            textAlign: 'center', 
-            color: '#6b7280',
-            fontSize: '0.875rem'
-          }}>
-            <p>Empresas FTM | Fono: (+562) 2980-8080 | <a href="mailto:contacto@ftm.cl" style={{ color: 'var(--color-primary)' }}>contacto@ftm.cl</a></p>
-            <p style={{ marginTop: '0.5rem' }}>Av. La Dehesa n°1822 of 433, Lo Barnechea, Santiago</p>
-          </div>
         </div>
       </div>
     </section>

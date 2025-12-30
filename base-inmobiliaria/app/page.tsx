@@ -189,11 +189,13 @@ export default function Home() {
           playsInline
           poster="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920&q=80"
         >
+          {/* Video local en 4K (3840x2160) */}
           <source
-            src="https://cdn.coverr.co/videos/coverr-luxury-house-exterior-8238/1080p.mp4"
+            src="/videos/hero-background.mp4"
             type="video/mp4"
           />
-          {/* Fallback para navegadores que no soporten video */}
+          {/* Fallback: Si el navegador no soporta video, muestra la imagen del poster */}
+          Tu navegador no soporta videos HTML5.
         </video>
         <div className="hero-overlay"></div>
         <div className="hero-content">

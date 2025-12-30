@@ -92,17 +92,47 @@ export default function ContactoPage() {
 
       {/* Mapa */}
       <section className="map-section">
-        <div className="map-container">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3329.8976766826!2d-70.517936!3d-33.355674!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDIxJzIwLjQiUyA3MMKwMzEnMDQuNiJX!5e0!3m2!1ses!2scl!4v1234567890"
-            width="100%"
-            height="450"
-            style={{ border: 0 }}
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            title="Ubicación de nuestra oficina - Av. La Dehesa n°1822 of 433, Lo Barnechea, Santiago"
-          />
+        <div className="container">
+          <div className="map-wrapper">
+            <div className="map-container">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3329.8976766826!2d-70.517936!3d-33.355674!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDIxJzIwLjQiUyA3MMKwMzEnMDQuNiJX!5e0!3m2!1ses!2scl!4v1234567890"
+                width="100%"
+                height="450"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Ubicación de nuestra oficina - Av. La Dehesa n°1822 of 433, Lo Barnechea, Santiago"
+              />
+            </div>
+            <div className="address-box">
+              <h3>Contacto</h3>
+              <div className="address-item">
+                <svg className="address-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <span>Correo Electrónico : <a href="mailto:contacto@ftm.cl">contacto@ftm.cl</a></span>
+              </div>
+              <div className="address-item">
+                <svg className="address-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span>
+                  <a href="https://goo.gl/GbxXiB" target="_blank" rel="noopener noreferrer" className="address-link">
+                    Av. La Dehesa n°1822 of 433, Lo Barnechea, Santiago.
+                  </a>
+                </span>
+              </div>
+              <div className="address-item">
+                <svg className="address-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                <span>Celular : <a href="tel:+56229808080">+(562) 2980-8080</a></span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -243,7 +273,18 @@ export default function ContactoPage() {
 
         /* Map Section */
         .map-section {
-          padding: 0;
+          padding: var(--space-16) 0;
+          background: var(--color-bg-secondary);
+        }
+
+        .map-wrapper {
+          display: grid;
+          grid-template-columns: 2fr 1fr;
+          gap: var(--space-8);
+          background: white;
+          border-radius: var(--radius-lg);
+          overflow: hidden;
+          box-shadow: var(--shadow-lg);
         }
 
         .map-container {
@@ -254,6 +295,53 @@ export default function ContactoPage() {
         .map-container iframe {
           width: 100%;
           height: 100%;
+        }
+
+        .address-box {
+          padding: var(--space-8);
+          background: white;
+          display: flex;
+          flex-direction: column;
+          gap: var(--space-6);
+        }
+
+        .address-box h3 {
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: var(--color-primary);
+          margin-bottom: var(--space-2);
+        }
+
+        .address-item {
+          display: flex;
+          align-items: flex-start;
+          gap: var(--space-3);
+          color: var(--color-text-primary);
+          line-height: 1.6;
+        }
+
+        .address-icon {
+          flex-shrink: 0;
+          color: var(--color-primary);
+          margin-top: 0.125rem;
+        }
+
+        .address-item a {
+          color: var(--color-primary);
+          text-decoration: none;
+          transition: color var(--transition-base);
+        }
+
+        .address-item a:hover {
+          color: var(--color-primary-dark);
+          text-decoration: underline;
+        }
+
+        .address-link {
+          background: rgba(59, 130, 246, 0.1);
+          padding: var(--space-1) var(--space-2);
+          border-radius: 4px;
+          display: inline-block;
         }
 
         /* Responsive */
@@ -292,6 +380,18 @@ export default function ContactoPage() {
 
           .info-container h2 {
             font-size: 1.5rem;
+          }
+
+          .map-wrapper {
+            grid-template-columns: 1fr;
+          }
+
+          .map-container {
+            height: 300px;
+          }
+
+          .address-box {
+            padding: var(--space-6);
           }
         }
       `}</style>

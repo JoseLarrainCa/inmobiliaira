@@ -3,6 +3,364 @@ import { Property } from '@/types/property';
 export const mockProperties: Property[] = [
   {
     id: '1',
+    title: 'Príncipe de Gales / Mateo de Toro y Zambrano',
+    address: 'Príncipe de Gales con Mateo de Toro y Zambrano',
+    comuna: 'La Reina',
+    region: 'Metropolitana',
+    price: 0,
+    currency: 'CLP',
+    operation: 'arriendo',
+    type: 'departamento',
+    description: 'Departamento en arriendo en La Reina, sector Príncipe de Gales. Excelente ubicación con fácil acceso a servicios y transporte.',
+    descriptionFull: `Departamento en arriendo ubicado en el corazón de La Reina, en la intersección de Príncipe de Gales con Mateo de Toro y Zambrano.
+
+**Ubicación privilegiada**
+
+Ubicado en una de las zonas más tranquilas y seguras de La Reina, con excelente conectividad y acceso a servicios. A pasos del metro, supermercados, colegios y áreas verdes.
+
+**Características del departamento:**
+
+• 4 dormitorios amplios y luminosos
+• 3 baños completos
+• Living-comedor con amplia luz natural
+• Cocina equipada
+• Estacionamiento incluido
+• Bodega
+• Edificio con áreas comunes
+
+**Entorno y servicios**
+
+El sector cuenta con todo tipo de servicios: supermercados, farmacias, colegios, centros médicos y excelente conectividad con el resto de la ciudad.
+
+Ideal para familias que buscan tranquilidad y comodidad en una ubicación céntrica.`,
+    image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&q=80',
+      'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&q=80',
+      'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&q=80',
+    ],
+    videoUrl: 'https://www.youtube.com/embed/EJY9b1sR8yY',
+    bedrooms: 4,
+    bathrooms: 3,
+    parking: 1,
+    surface: 120,
+    surfaceTotal: 120,
+    badge: 'destacado',
+    slug: 'principe-de-gales-mateo-de-toro',
+    location: {
+      lat: -33.4489,
+      lng: -70.5464,
+    },
+  },
+  {
+    id: '2',
+    title: 'Heriberto Covarrubias / Simón Bolívar',
+    address: 'Heriberto Covarrubias con Simón Bolívar',
+    comuna: 'Ñuñoa',
+    region: 'Metropolitana',
+    price: 846124,
+    currency: 'UF',
+    operation: 'arriendo',
+    type: 'departamento',
+    description: 'Departamento en arriendo en Ñuñoa, sector Heriberto Covarrubias. Moderno edificio con excelentes terminaciones y ubicación estratégica.',
+    descriptionFull: `Departamento en arriendo ubicado en Ñuñoa, en la intersección de Heriberto Covarrubias con Simón Bolívar, una de las zonas más cotizadas de la comuna.
+
+**Ubicación estratégica**
+
+Ubicado en pleno corazón de Ñuñoa, con excelente conectividad y acceso a todo tipo de servicios. A pasos del metro, centros comerciales, restaurantes y áreas verdes.
+
+**Características del departamento:**
+
+• 2 dormitorios amplios con closets
+• 2 baños completos con terminaciones de primera
+• Living-comedor integrado con amplia luz natural
+• Cocina equipada con electrodomésticos
+• Balcón con vista despejada
+• Estacionamiento incluido
+• Bodega
+• Edificio moderno con seguridad 24/7
+
+**Amenities del edificio:**
+
+• Sala de eventos
+• Quincho
+• Áreas verdes
+• Bicicleteros
+• Portería con control de acceso
+
+Ideal para profesionales o parejas que buscan comodidad y excelente ubicación.`,
+    image: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&q=80',
+      'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&q=80',
+      'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&q=80',
+    ],
+    videoUrl: 'https://www.youtube.com/embed/EJY9b1sR8yY',
+    bedrooms: 2,
+    bathrooms: 2,
+    parking: 1,
+    surface: 65,
+    surfaceTotal: 65,
+    badge: 'destacado',
+    slug: 'heriberto-covarrubias-simon-bolivar',
+    location: {
+      lat: -33.4569,
+      lng: -70.5970,
+    },
+  },
+  {
+    id: '3',
+    title: 'Nuncio Laghi / Américo Vespucio',
+    address: 'Nuncio Laghi con Américo Vespucio',
+    comuna: 'Ñuñoa',
+    region: 'Metropolitana',
+    price: 156910274,
+    currency: 'CLP',
+    operation: 'venta',
+    type: 'departamento',
+    description: 'Departamento en venta en Ñuñoa, sector Nuncio Laghi. Excelente ubicación con acceso directo a Américo Vespucio y servicios.',
+    descriptionFull: `Departamento en venta ubicado en Ñuñoa, en la intersección de Nuncio Laghi con Américo Vespucio, una ubicación privilegiada con excelente conectividad.
+
+**Ubicación excepcional**
+
+Ubicado en una de las zonas más cotizadas de Ñuñoa, con acceso directo a Américo Vespucio y cercanía a centros comerciales, metro y todo tipo de servicios.
+
+**Características del departamento:**
+
+• 1 dormitorio amplio con closet
+• 1 baño completo con terminaciones modernas
+• Living-comedor integrado con excelente iluminación
+• Cocina americana equipada
+• Balcón con vista despejada
+• Estacionamiento incluido
+• Bodega
+• Edificio con seguridad
+
+**Ventajas de la ubicación:**
+
+• A pasos del metro Plaza Egaña
+• Cercanía a centros comerciales
+• Excelente conectividad con toda la ciudad
+• Zona tranquila y segura
+• Áreas verdes cercanas
+
+Ideal para profesionales jóvenes o parejas que buscan su primera vivienda en una excelente ubicación.`,
+    image: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&q=80',
+      'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&q=80',
+      'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&q=80',
+    ],
+    videoUrl: 'https://www.youtube.com/embed/EJY9b1sR8yY',
+    bedrooms: 1,
+    bathrooms: 1,
+    parking: 1,
+    surface: 45,
+    surfaceTotal: 45,
+    badge: 'destacado',
+    slug: 'nuncio-laghi-americo-vespucio',
+    location: {
+      lat: -33.4589,
+      lng: -70.5890,
+    },
+  },
+  {
+    id: '4',
+    title: 'Metro Plaza Egaña',
+    address: 'Avenida Larraín',
+    comuna: 'Ñuñoa',
+    region: 'Metropolitana',
+    price: 254234368,
+    currency: 'CLP',
+    operation: 'venta',
+    type: 'departamento',
+    description: 'Departamento en venta en Ñuñoa, a pasos del Metro Plaza Egaña. Excelente ubicación con todos los servicios a mano.',
+    descriptionFull: `Departamento en venta ubicado en Ñuñoa, a solo pasos del Metro Plaza Egaña, una de las ubicaciones más privilegiadas de la comuna.
+
+**Ubicación inmejorable**
+
+A pasos del Metro Plaza Egaña, rodeado de todo tipo de servicios: supermercados, farmacias, restaurantes, centros comerciales y áreas verdes. Excelente conectividad con toda la ciudad.
+
+**Características del departamento:**
+
+• 3 dormitorios amplios con closets
+• 2 baños completos con terminaciones modernas
+• Living-comedor amplio con excelente iluminación
+• Cocina equipada con muebles y electrodomésticos
+• Logia techada
+• Estacionamiento incluido
+• Bodega amplia
+• Edificio con seguridad 24/7
+
+**Amenities del edificio:**
+
+• Sala de eventos
+• Quincho techado
+• Juegos infantiles
+• Áreas verdes
+• Bicicleteros
+• Portería con control de acceso
+
+**Ventajas de la ubicación:**
+
+• A 2 minutos caminando del Metro Plaza Egaña
+• Cercanía a Mall Plaza Egaña
+• Colegios y jardines infantiles cercanos
+• Centros médicos y clínicas
+• Parques y áreas verdes
+
+Ideal para familias que buscan comodidad, seguridad y excelente ubicación.`,
+    image: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&q=80',
+      'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&q=80',
+      'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&q=80',
+    ],
+    videoUrl: 'https://www.youtube.com/embed/EJY9b1sR8yY',
+    bedrooms: 3,
+    bathrooms: 2,
+    parking: 1,
+    surface: 85,
+    surfaceTotal: 85,
+    badge: 'destacado',
+    slug: 'metro-plaza-egana',
+    location: {
+      lat: -33.4620,
+      lng: -70.5920,
+    },
+  },
+  {
+    id: '5',
+    title: 'Casa Moderna Las Condes',
+    address: 'Avenida Las Condes',
+    comuna: 'Las Condes',
+    region: 'Metropolitana',
+    price: 450000000,
+    currency: 'CLP',
+    operation: 'venta',
+    type: 'casa',
+    description: 'Hermosa casa moderna en Las Condes con amplios espacios, jardín y excelentes terminaciones. Ubicación privilegiada.',
+    descriptionFull: `Hermosa casa moderna ubicada en Las Condes, una de las comunas más exclusivas de Santiago, con excelentes terminaciones y amplios espacios.
+
+**Ubicación privilegiada**
+
+Ubicada en un sector residencial tranquilo y seguro de Las Condes, con fácil acceso a colegios, centros comerciales y principales vías de la ciudad.
+
+**Características de la casa:**
+
+• 4 dormitorios amplios, todos con closet
+• Dormitorio principal en suite con walk-in closet
+• 3 baños completos con terminaciones de lujo
+• Living-comedor con doble altura
+• Cocina equipada con isla central
+• Quincho techado con parrilla
+• Jardín amplio con riego automático
+• Estacionamiento para 2 vehículos
+• Bodega amplia
+
+**Equipamiento y comodidades:**
+
+• Calefacción central
+• Paneles solares
+• Sistema de seguridad con cámaras
+• Portón eléctrico
+• Terminaciones de primera calidad
+• Amplias ventanas con doble vidrio
+
+**Entorno:**
+
+• Zona residencial tranquila y segura
+• Cercanía a colegios de prestigio
+• A minutos de centros comerciales
+• Excelente conectividad
+• Áreas verdes cercanas
+
+Ideal para familias que buscan espacio, comodidad y una ubicación privilegiada en el sector oriente de Santiago.`,
+    image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80',
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80',
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80',
+    ],
+    videoUrl: 'https://www.youtube.com/embed/EJY9b1sR8yY',
+    bedrooms: 4,
+    bathrooms: 3,
+    parking: 2,
+    surface: 280,
+    surfaceTotal: 350,
+    badge: 'exclusivo',
+    slug: 'casa-moderna-las-condes',
+    location: {
+      lat: -33.4080,
+      lng: -70.5700,
+    },
+  },
+  {
+    id: '6',
+    title: 'Departamento Providencia Centro',
+    address: 'Avenida Providencia',
+    comuna: 'Providencia',
+    region: 'Metropolitana',
+    price: 320000000,
+    currency: 'CLP',
+    operation: 'venta',
+    type: 'departamento',
+    description: 'Departamento en venta en pleno centro de Providencia. Excelente ubicación con acceso a metro y todos los servicios.',
+    descriptionFull: `Departamento en venta ubicado en pleno centro de Providencia, una de las comunas más cotizadas de Santiago, con excelente conectividad y acceso a servicios.
+
+**Ubicación privilegiada**
+
+Ubicado en Avenida Providencia, con acceso directo al metro y rodeado de todo tipo de servicios: restaurantes, cafés, supermercados, farmacias y centros comerciales.
+
+**Características del departamento:**
+
+• 2 dormitorios amplios con closets
+• 2 baños completos con terminaciones modernas
+• Living-comedor integrado con amplia luz natural
+• Cocina equipada con muebles y electrodomésticos
+• Balcón con vista a la ciudad
+• Estacionamiento incluido
+• Bodega
+• Edificio con seguridad 24/7
+
+**Amenities del edificio:**
+
+• Gimnasio equipado
+• Sala de eventos
+• Terraza común
+• Bicicleteros
+• Portería con control de acceso
+
+**Ventajas de la ubicación:**
+
+• A pasos del Metro Pedro de Valdivia
+• Cercanía a centros comerciales
+• Excelente oferta gastronómica
+• Zona segura y bien conectada
+• Vida urbana y cosmopolita
+
+Ideal para profesionales o parejas que buscan vivir en el corazón de Santiago con todas las comodidades.`,
+    image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&q=80',
+      'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&q=80',
+      'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&q=80',
+    ],
+    videoUrl: 'https://www.youtube.com/embed/EJY9b1sR8yY',
+    bedrooms: 2,
+    bathrooms: 2,
+    parking: 1,
+    surface: 70,
+    surfaceTotal: 70,
+    badge: 'destacado',
+    slug: 'departamento-providencia-centro',
+    location: {
+      lat: -33.4250,
+      lng: -70.6100,
+    },
+  },
+  {
+    id: '7',
     title: 'Macrolotes Península Antonio Varas',
     address: 'Península Antonio Varas',
     comuna: 'Puerto Natales',
@@ -38,7 +396,7 @@ Contáctanos para más información sobre disponibilidad y condiciones de venta.
       'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200&q=80',
       'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200&q=80',
     ],
-    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+    videoUrl: 'https://www.youtube.com/embed/EJY9b1sR8yY',
     bedrooms: 0,
     bathrooms: 0,
     surface: 15000,
@@ -51,7 +409,7 @@ Contáctanos para más información sobre disponibilidad y condiciones de venta.
     },
   },
   {
-    id: '2',
+    id: '8',
     title: 'Estancia La Angostura',
     address: 'Lago Argentino',
     comuna: 'El Calafate',
@@ -89,7 +447,7 @@ Ideal para inversores que buscan una operación ganadera establecida o desarroll
       'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200&q=80',
       'https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=1200&q=80',
     ],
-    videoUrl: 'https://www.youtube.com/embed/ScMzIvxBSi4',
+    videoUrl: 'https://www.youtube.com/embed/EJY9b1sR8yY',
     bedrooms: 0,
     bathrooms: 0,
     surface: 236620000,
@@ -102,7 +460,7 @@ Ideal para inversores que buscan una operación ganadera establecida o desarroll
     },
   },
   {
-    id: '3',
+    id: '9',
     title: 'Campo Ralitrán',
     address: 'Paillaco',
     comuna: 'Paillaco',
@@ -139,7 +497,7 @@ Perfecto para inversores que buscan desarrollar proyectos productivos en el sur 
       'https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=1200&q=80',
       'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80',
     ],
-    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+    videoUrl: 'https://www.youtube.com/embed/EJY9b1sR8yY',
     bedrooms: 0,
     bathrooms: 0,
     surface: 420000,
@@ -151,156 +509,13 @@ Perfecto para inversores que buscan desarrollar proyectos productivos en el sur 
       lng: -73.1653,
     },
   },
-  {
-    id: '4',
-    title: 'Campo Fundo El Centeno',
-    address: 'Región de los Lagos',
-    comuna: 'Osorno',
-    region: 'Región de los Lagos',
-    price: 0,
-    currency: 'CLP',
-    operation: 'venta',
-    type: 'campo',
-    description: 'Campo de gran extensión en la Región de los Lagos. Propiedad con excelente potencial productivo y turístico.',
-    descriptionFull: `Extenso campo ubicado en la Región de los Lagos, una de las zonas más productivas del sur de Chile.
-
-**Propiedad de gran valor**
-
-Este fundo ofrece excelentes oportunidades tanto para la producción agrícola y ganadera como para el desarrollo de proyectos turísticos.
-
-**Características destacadas:**
-
-• Gran extensión de terreno productivo
-• Suelos de alta calidad
-• Agua abundante de vertientes y cursos naturales
-• Infraestructura básica incluida
-• Ubicación privilegiada en la Región de los Lagos
-• Potencial turístico por belleza del entorno
-• Acceso a rutas principales
-
-**Oportunidad de inversión**
-
-La Región de los Lagos es reconocida por su alta productividad y belleza natural. Esta propiedad representa una excelente oportunidad de inversión.
-
-Contáctanos para más información sobre esta propiedad.`,
-    image: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80',
-    images: [
-      'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200&q=80',
-      'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200&q=80',
-      'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80',
-    ],
-    videoUrl: 'https://www.youtube.com/embed/ScMzIvxBSi4',
-    bedrooms: 0,
-    bathrooms: 0,
-    surface: 0,
-    badge: 'destacado',
-    slug: 'campo-fundo-el-centeno',
-    location: {
-      lat: -40.5739,
-      lng: -73.1315,
-    },
-  },
-  {
-    id: '5',
-    title: 'Reserva Valle Leones',
-    address: 'Región de Aysén',
-    comuna: 'Coyhaique',
-    region: 'Región de Aysén',
-    price: 0,
-    currency: 'CLP',
-    operation: 'venta',
-    type: 'reserva',
-    description: 'Reserva natural de gran extensión en la Región de Aysén. Propiedad con excepcional belleza natural y potencial turístico.',
-    descriptionFull: `Reserva natural de gran extensión ubicada en la Región de Aysén, una de las zonas más pristinas y hermosas de Chile.
-
-**Paraíso natural**
-
-Esta reserva ofrece un entorno natural excepcional, con ríos, montañas, glaciares y una biodiversidad única. Ideal para proyectos de conservación y ecoturismo.
-
-**Características de la reserva:**
-
-• Gran extensión de terreno virgen
-• Ecosistema único y biodiverso
-• Ríos y cursos de agua cristalina
-• Vista a glaciares y montañas
-• Flora y fauna nativa
-• Potencial para ecoturismo y conservación
-• Acceso a rutas principales
-
-**Oportunidad única**
-
-La Región de Aysén es reconocida mundialmente por su belleza natural. Esta reserva representa una oportunidad única para proyectos de conservación, investigación o ecoturismo de bajo impacto.
-
-Perfecta para inversores comprometidos con la conservación del medio ambiente y el desarrollo sostenible.`,
-    image: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&q=80',
-    images: [
-      'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200&q=80',
-      'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80',
-      'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200&q=80',
-    ],
-    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-    bedrooms: 0,
-    bathrooms: 0,
-    surface: 0,
-    badge: 'exclusivo',
-    slug: 'reserva-valle-leones',
-    location: {
-      lat: -45.5704,
-      lng: -72.0661,
-    },
-  },
-  {
-    id: '6',
-    title: 'Parcela Los Riscos',
-    address: 'Ensenada',
-    comuna: 'Puerto Varas',
-    region: 'Región de los Lagos',
-    price: 0,
-    currency: 'CLP',
-    operation: 'venta',
-    type: 'parcela',
-    description: 'Parcela en Ensenada, Puerto Varas. Ubicación privilegiada con vista al lago y volcanes. Ideal para construcción de vivienda o proyecto turístico.',
-    descriptionFull: `Hermosa parcela ubicada en Ensenada, Puerto Varas, una de las zonas más exclusivas y hermosas de la Región de los Lagos.
-
-**Ubicación excepcional**
-
-Esta parcela ofrece una vista privilegiada al Lago Llanquihue y los volcanes Osorno y Calbuco. Ensenada es reconocida por su belleza natural y tranquilidad.
-
-**Características de la parcela:**
-
-• Ubicación privilegiada en Ensenada
-• Vista panorámica al lago y volcanes
-• Terreno con pendiente suave
-• Acceso directo a ruta principal
-• Servicios cercanos
-• Ideal para construcción de vivienda
-• Potencial para proyecto turístico
-
-**Entorno único**
-
-Ensenada es uno de los destinos más buscados del sur de Chile, conocido por su belleza natural, tranquilidad y calidad de vida. Esta parcela representa una oportunidad única de vivir en este paraíso natural.
-
-Perfecta para quienes buscan construir su hogar en uno de los lugares más hermosos del sur de Chile.`,
-    image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80',
-    images: [
-      'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80',
-      'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200&q=80',
-      'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200&q=80',
-    ],
-    videoUrl: 'https://www.youtube.com/embed/ScMzIvxBSi4',
-    bedrooms: 0,
-    bathrooms: 0,
-    surface: 0,
-    badge: 'destacado',
-    slug: 'parcela-los-riscos',
-    location: {
-      lat: -41.2078,
-      lng: -72.5381,
-    },
-  },
 ];
 
 export const comunas = [
+  'La Reina',
+  'Ñuñoa',
+  'Las Condes',
+  'Providencia',
   'Puerto Natales',
   'El Calafate',
   'Paillaco',
@@ -314,6 +529,7 @@ export const comunas = [
 ];
 
 export const regions = [
+  'Metropolitana',
   'Magallanes',
   'Santa Cruz',
   'Región de los Ríos',

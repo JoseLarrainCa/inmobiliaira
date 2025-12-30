@@ -1,40 +1,50 @@
-# Videos para el Sitio
+# 📹 Videos del Sitio
 
-## Video de Fondo del Hero
+Esta carpeta contiene los videos utilizados en el sitio web.
 
-Coloca tu video de fondo aquí con el nombre `hero-background.mp4`.
+## Videos Actuales
 
-### Especificaciones Recomendadas:
+### `hero-background.mp4`
+- **Ubicación**: Sección Hero de la página principal
+- **Resolución**: 4K (3840x2160)
+- **FPS**: 30fps
+- **Peso**: ~28 MB
+- **Uso**: Video de fondo en la sección principal del home
 
-- **Formato**: MP4 (H.264)
-- **Resolución**: 1920x1080 (Full HD) o superior
-- **Duración**: 10-30 segundos (loop)
-- **Tamaño**: Máximo 5MB (optimizado para web)
-- **Frame rate**: 30fps
-- **Sin audio**: El video se reproduce en mute
+## Cómo Usar
 
-### Herramientas de Optimización:
+Los videos en esta carpeta están disponibles públicamente a través de la ruta `/videos/`.
 
-- **HandBrake**: Para comprimir videos
-- **FFmpeg**: Para conversión y optimización
-- **CloudConvert**: Herramienta online
-
-### Comando FFmpeg para Optimizar:
-
-```bash
-ffmpeg -i input.mp4 -vcodec h264 -acodec aac -strict -2 -b:v 2M -vf scale=1920:1080 hero-background.mp4
+Ejemplo en código:
+```tsx
+<video src="/videos/hero-background.mp4" />
 ```
 
-### Fuentes de Videos Gratuitos:
+## Optimización
 
-- **Coverr**: https://coverr.co/ (usado actualmente)
-- **Pexels Videos**: https://www.pexels.com/videos/
-- **Pixabay**: https://pixabay.com/videos/
-- **Videvo**: https://www.videvo.net/
+Si necesitas optimizar el video (reducir tamaño), puedes usar:
 
-### Nota:
+### HandBrake (Recomendado)
+1. Descarga: https://handbrake.fr/
+2. Abre el video
+3. Preset: "Web" → "Gmail Large 3 Minutes 720p30"
+4. Ajusta resolución a 1920x1080 si 4K es muy pesado
+5. Exporta
 
-Actualmente el sitio usa un video de Coverr como placeholder. Reemplázalo con tu propio video para producción.
+### FFmpeg (Línea de comandos)
+```bash
+ffmpeg -i hero-background.mp4 -vcodec h264 -acodec aac -b:v 2M -s 1920x1080 hero-background-optimized.mp4
+```
 
+## Reemplazar Videos
 
+Para cambiar el video de fondo:
+1. Coloca tu nuevo video en esta carpeta
+2. Renómbralo a `hero-background.mp4` (o actualiza la referencia en `app/page.tsx`)
+3. Reinicia el servidor de desarrollo
 
+## Notas
+
+- Los videos deben estar en formato MP4 (H.264) para máxima compatibilidad
+- Mantén los videos bajo 10MB si es posible para mejor rendimiento
+- Usa videos de 10-15 segundos para loops perfectos

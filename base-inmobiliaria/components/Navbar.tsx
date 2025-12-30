@@ -164,7 +164,7 @@ export default function Navbar({ initialTransparent = false }: NavbarProps) {
     }}>
       <div className="container">
         <div className="navbar-content">
-          <Link href="/" className="text-white font-bold text-2xl hover:text-white" style={{ fontFamily: 'var(--font-heading)', textShadow: '0 2px 8px rgba(0, 0, 0, 0.8)' }}>
+          <Link href="/" className="navbar-logo text-white font-bold text-2xl hover:text-white" style={{ fontFamily: 'var(--font-heading)', textShadow: '0 2px 8px rgba(0, 0, 0, 0.8)' }}>
             <span>FTM</span>
           </Link>
 
@@ -300,6 +300,15 @@ export default function Navbar({ initialTransparent = false }: NavbarProps) {
           align-items: center;
           justify-content: space-between;
           gap: 2rem;
+        }
+
+        /* Estilos para el logo - mantener blanco en hover */
+        .navbar-logo {
+          color: white !important;
+        }
+
+        .navbar-logo:hover {
+          color: white !important;
         }
 
         /* Estilos para botón CTA en desktop */
