@@ -169,12 +169,17 @@ export default function Navbar({ initialTransparent = false }: NavbarProps) {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              link.isPage ? (
+            {navLinks.map((link) => {
+              // Determinar si el link está activo
+              const isActive = link.isPage 
+                ? (pathname === link.href || pathname.startsWith(link.href + '/'))
+                : activeSection === link.sectionId;
+              
+              return link.isPage ? (
                 <Link 
                   key={link.href} 
                   href={link.href} 
-                  className={`nav-link-desktop text-white font-medium inline-flex items-center py-2 ${pathname === link.href ? 'active' : ''}`}
+                  className={`nav-link-desktop text-white font-medium inline-flex items-center py-2 ${isActive ? 'active' : ''}`}
                   style={{ textShadow: '0 2px 6px rgba(0, 0, 0, 0.8)' }}
                 >
                   {link.label}
@@ -184,13 +189,13 @@ export default function Navbar({ initialTransparent = false }: NavbarProps) {
                   key={link.href}
                   href={link.href}
                   onClick={(e) => link.sectionId && scrollToSection(link.sectionId, e)}
-                  className={`nav-link-desktop text-white font-medium cursor-pointer inline-flex items-center py-2 ${activeSection === link.sectionId ? 'active' : ''}`}
+                  className={`nav-link-desktop text-white font-medium cursor-pointer inline-flex items-center py-2 ${isActive ? 'active' : ''}`}
                   style={{ textShadow: '0 2px 6px rgba(0, 0, 0, 0.8)' }}
                 >
                   {link.label}
                 </a>
-              )
-            ))}
+              );
+            })}
           </div>
 
           <div className="hidden md:block">
@@ -238,12 +243,16 @@ export default function Navbar({ initialTransparent = false }: NavbarProps) {
         {/* Mobile Menu */}
         {isMenuOpen && (
           <div className="md:hidden flex flex-col gap-4 py-6 mt-4 border-t border-white/20 bg-black/80 backdrop-blur-md rounded-lg px-4">
-            {navLinks.map((link) => (
-              link.isPage ? (
+            {navLinks.map((link) => {
+              const isActive = link.isPage 
+                ? (pathname === link.href || pathname.startsWith(link.href + '/'))
+                : activeSection === link.sectionId;
+              
+              return link.isPage ? (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="mobile-nav-link text-white font-medium py-2 transition-colors"
+                  className={`mobile-nav-link text-white font-medium py-2 transition-colors ${isActive ? 'active' : ''}`}
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {link.label}
@@ -257,12 +266,12 @@ export default function Navbar({ initialTransparent = false }: NavbarProps) {
                       scrollToSection(link.sectionId, e);
                     }
                   }}
-                  className="mobile-nav-link text-white font-medium py-2 transition-colors cursor-pointer"
+                  className={`mobile-nav-link text-white font-medium py-2 transition-colors cursor-pointer ${isActive ? 'active' : ''}`}
                 >
                   {link.label}
                 </a>
-              )
-            ))}
+              );
+            })}
             <a
               href="/#contacto"
               onClick={(e) => scrollToSection('contacto', e)}
@@ -346,6 +355,15 @@ export default function Navbar({ initialTransparent = false }: NavbarProps) {
         }
 
         .mobile-nav-link:hover::before {
+          width: 4px;
+        }
+
+        .mobile-nav-link.active {
+          color: #d4b896 !important;
+          padding-left: 1.5rem;
+        }
+
+        .mobile-nav-link.active::before {
           width: 4px;
         }
 
