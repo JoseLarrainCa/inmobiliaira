@@ -148,6 +148,7 @@ export default function Navbar({ initialTransparent = false }: NavbarProps) {
     { href: '/#empresa', label: 'Empresa', sectionId: 'empresa', isPage: false },
     { href: '/#servicios', label: 'Servicios', sectionId: 'servicios', isPage: false },
     { href: '/#contacto', label: 'Contacto', sectionId: 'contacto', isPage: false },
+    { href: '/blog', label: 'Blog', sectionId: null, isPage: true },
   ];
 
   // Estilos condicionales basados en isScrolled y initialTransparent
