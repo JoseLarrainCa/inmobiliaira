@@ -1,5 +1,7 @@
 'use client';
 
+import { SITE_CONFIG } from '@/lib/site-config';
+
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
@@ -9,9 +11,9 @@ export default function Footer() {
         <div className="footer-grid">
           {/* Columna 1: Empresa */}
           <div className="footer-column">
-            <h3 className="footer-title">FTM</h3>
+            <h3 className="footer-title">{SITE_CONFIG.empresa.nombre}</h3>
             <p className="footer-text">
-              FTM es una empresa dedicada al mundo de los servicios inmobiliarios, con ejecutivos de más de 15 años de trayectoria en el rubro. Tradición y confianza.
+              {SITE_CONFIG.empresa.descripcion} {SITE_CONFIG.empresa.eslogan}.
             </p>
             <div className="footer-social">
               <a href="#" className="social-link" aria-label="Instagram">
@@ -46,25 +48,25 @@ export default function Footer() {
                 <svg className="footer-icon" fill="currentColor" viewBox="0 0 24 24" width="16" height="16">
                   <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
                 </svg>
-                <a href="https://goo.gl/GbxXiB" target="_blank" rel="noopener noreferrer">Av. La Dehesa n°1822 of 433, Lo Barnechea, Santiago</a>
+                <a href={SITE_CONFIG.mapa.url_google_maps} target="_blank" rel="noopener noreferrer">{SITE_CONFIG.contacto.direccion}</a>
               </li>
               <li>
                 <svg className="footer-icon" fill="currentColor" viewBox="0 0 24 24" width="16" height="16">
                   <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
                 </svg>
-                <a href="tel:+56976482858">+(56 9) 7648 2858</a>
+                <a href={`tel:${SITE_CONFIG.contacto.telefono_movil.replace(/[^0-9+]/g, '')}`}>{SITE_CONFIG.contacto.telefono_movil}</a>
               </li>
               <li>
                 <svg className="footer-icon" fill="currentColor" viewBox="0 0 24 24" width="16" height="16">
                   <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
                 </svg>
-                <a href="tel:+56229808080">+(562) 2980-8080</a>
+                <a href={`tel:${SITE_CONFIG.contacto.telefono_fijo.replace(/[^0-9+]/g, '')}`}>{SITE_CONFIG.contacto.telefono_fijo}</a>
               </li>
               <li>
                 <svg className="footer-icon" fill="currentColor" viewBox="0 0 24 24" width="16" height="16">
                   <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
                 </svg>
-                <a href="mailto:contacto@ftm.cl">contacto@ftm.cl</a>
+                <a href={`mailto:${SITE_CONFIG.contacto.email}`}>{SITE_CONFIG.contacto.email}</a>
               </li>
             </ul>
           </div>
@@ -91,11 +93,11 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="footer-bottom">
           <p className="footer-copyright">
-            Copyright {currentYear} - FTM - Todos los derechos reservados.
+            {SITE_CONFIG.copyright.replace('2025', currentYear.toString())}
           </p>
           <p className="footer-disclaimer">
-            <a href="https://inmobi.cl" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-text-tertiary)', textDecoration: 'none' }}>
-              © Inmobi Data Manager - v3.0
+            <a href={SITE_CONFIG.tecnologia.url_plataforma} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-text-tertiary)', textDecoration: 'none' }}>
+              © {SITE_CONFIG.tecnologia.plataforma}
             </a>
           </p>
         </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import AgentProfile from './AgentProfile';
+import { SITE_CONFIG } from '@/lib/site-config';
 
 export default function AboutUsSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -74,8 +74,7 @@ export default function AboutUsSection() {
                 marginBottom: '1.5rem',
               }}
             >
-              FTM es una empresa dedicada al mundo de los servicios inmobiliarios, con
-              ejecutivos de más de 15 años de trayectoria en el rubro.
+              {SITE_CONFIG.empresa.descripcion}
             </p>
             <p 
               style={{ 
@@ -85,9 +84,7 @@ export default function AboutUsSection() {
                 marginBottom: '1.5rem',
               }}
             >
-              Parte de los servicios que ofrecemos son, Gestión completa de proyectos
-              Inmobiliarios, corretaje de propiedades, venta de productos innovadores para las
-              propiedades y asesoría y consultoría inmobiliaria.
+              Parte de los servicios que ofrecemos son: {SITE_CONFIG.empresa.servicios.join(', ')}.
             </p>
             <p 
               style={{ 
@@ -97,8 +94,7 @@ export default function AboutUsSection() {
                 marginBottom: '1.5rem',
               }}
             >
-              Nos destaca en todas nuestras áreas, el sello de hacer las cosas bien, con una
-              atención personalizada y orientados al éxito.
+              {SITE_CONFIG.empresa.diferencial}
             </p>
             <p 
               style={{ 
@@ -114,8 +110,7 @@ export default function AboutUsSection() {
                 borderLeft: '4px solid var(--color-primary)',
               }}
             >
-              "Los negocios y oportunidades de nuestros clientes son nuestros propios negocios y
-              oportunidades"
+              "{SITE_CONFIG.empresa.filosofia}"
             </p>
           </div>
 
@@ -137,8 +132,8 @@ export default function AboutUsSection() {
                   width: '100%',
                   height: '100%',
                 }}
-                src="https://www.youtube.com/embed/Yr3GMmixvBA"
-                title="ESPECIAL: FTM GESTIÓN INMOBILIARIA"
+                src={SITE_CONFIG.video.video_destacado.url.replace('watch?v=', 'embed/')}
+                title={SITE_CONFIG.video.video_destacado.titulo}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
               />

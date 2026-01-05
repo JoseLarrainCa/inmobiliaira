@@ -234,6 +234,30 @@
     animation: fadeInUp 0.8s ease forwards;
   }
 
+  /* Section Utilities */
+  .section {
+    padding: var(--space-16) 0;
+  }
+
+  .section-alt {
+    background: var(--color-bg-secondary);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: var(--space-12);
+  }
+
+  .section-header h2 {
+    margin-bottom: var(--space-3);
+  }
+
+  .section-cta {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-8);
+  }
+
   /* Utility Classes */
   .text-center {
     text-align: center;

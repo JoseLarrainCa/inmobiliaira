@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import Button from './Button';
+import { SITE_CONFIG } from '@/lib/site-config';
+import { NAV_LINKS } from '@/lib/constants';
 
 interface NavbarProps {
   initialTransparent?: boolean;
@@ -142,14 +144,7 @@ export default function Navbar({ initialTransparent = false }: NavbarProps) {
     };
   }, [pathname, activeSection]);
 
-  const navLinks = [
-    { href: '/propiedades', label: 'Propiedades', sectionId: null, isPage: true },
-    { href: '/proyectos', label: 'Proyectos', sectionId: null, isPage: true },
-    { href: '/#empresa', label: 'Empresa', sectionId: 'empresa', isPage: false },
-    { href: '/#servicios', label: 'Servicios', sectionId: 'servicios', isPage: false },
-    { href: '/#contacto', label: 'Contacto', sectionId: 'contacto', isPage: false },
-    { href: '/blog', label: 'Blog', sectionId: null, isPage: true },
-  ];
+  const navLinks = NAV_LINKS;
 
   // Estilos condicionales basados en isScrolled y initialTransparent
   const navbarBackground = (initialTransparent && !isScrolled) ? 'transparent' : 'rgba(30, 58, 95, 0.88)';
@@ -165,7 +160,7 @@ export default function Navbar({ initialTransparent = false }: NavbarProps) {
       <div className="container">
         <div className="navbar-content">
           <Link href="/" className="navbar-logo text-white font-bold text-2xl hover:text-white" style={{ fontFamily: 'var(--font-heading)', textShadow: '0 2px 8px rgba(0, 0, 0, 0.8)' }}>
-            <span>FTM</span>
+            <span>{SITE_CONFIG.empresa.nombre}</span>
           </Link>
 
           {/* Desktop Navigation */}
